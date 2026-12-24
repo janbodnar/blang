@@ -1,0 +1,3 @@
+main() {
+    extrn putchar; putchar();
+}

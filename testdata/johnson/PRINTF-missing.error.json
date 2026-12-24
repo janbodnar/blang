@@ -1,0 +1,7 @@
+{
+  "phase": "runtime",
+  "code": "E_ARITY",
+  "line": 2,
+  "column": 25,
+  "message": "conversion argument"
+}

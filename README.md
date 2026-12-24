@@ -85,9 +85,10 @@ Johnson B. See the [language specification](blang-spec.md) and the
 ## Project status  
 
 The command-line compiler and VM are available now. Source files use ASCII,  
-and the CLI reads and writes bytes. The current runtime provides `getchar`  
-and `putchar`. Work on the rest of the runtime library and the historical  
-example tests is tracked in the [project plan](batches.md).  
+and the CLI reads and writes bytes. Both profiles provide `char`, `lchar`,  
+`getchar`, `putchar`, `printf`, and `exit`. Johnson also provides `getvec`  
+and `rlsevec`. The [example inventory](testdata/examples.md) links the manuals  
+and tutorial to the tested examples and documents any adaptations.  
 
 A WebAssembly build is a possible next step. It would let readers run tutorial  
 examples in their browser using the same compiler and VM.  

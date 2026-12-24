@@ -228,3 +228,16 @@ func TestExecutionCLIWarningsAndErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestCLIBuiltinExit(t *testing.T) {
+	for _, profile := range []string{"thompson", "johnson"} {
+		t.Run(profile, func(t *testing.T) {
+			file := filepath.Join("..", "..", "testdata", profile, "EXIT-VM.b")
+			var stdout, stderr bytes.Buffer
+			status := run(context.Background(), []string{"run", "--profile=" + profile, file}, nil, &stdout, &stderr)
+			if status != 0 || stdout.String() != "MF" || stderr.Len() != 0 {
+				t.Fatalf("status %d, stdout %q, stderr %q", status, &stdout, &stderr)
+			}
+		})
+	}
+}

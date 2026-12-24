@@ -2,6 +2,7 @@ package b
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"io"
 	"testing"
@@ -98,5 +99,43 @@ func TestCharacterIOFailures(t *testing.T) {
 		if result.Statistics.OutputBytes != int64(1+accepted) || out.String() != "ab"[:1+accepted] {
 			t.Fatalf("writer prefix %q and stats %+v", out.String(), result.Statistics)
 		}
+	}
+}
+
+func TestExitResultAndIsolation(t *testing.T) {
+	for _, profile := range []Profile{Thompson, Johnson} {
+		t.Run(string(profile), func(t *testing.T) {
+			program := compileExample(t, profile, `main() {
+				extrn getchar, stop;
+				if (getchar() == 'x') return(1+stop());
+				return(17);
+			}
+			stop() { extrn exit; exit(); return(9); }`)
+			result, err := Run(program, bytes.NewBufferString("x"), nil, Options{})
+			if err != nil || result.Value != 0 || result.Statistics.PeakDepth != 2 {
+				t.Fatalf("exit result %+v, error %v", result, err)
+			}
+			result, err = Run(program, nil, nil, Options{})
+			if err != nil || result.Value != 17 || result.Statistics.PeakDepth != 1 {
+				t.Fatalf("second run result %+v, error %v", result, err)
+			}
+		})
+	}
+}
+
+func TestPrintfCancellation(t *testing.T) {
+	program := compileExample(t, Thompson, `main() { extrn printf; printf("%s","abc"); }`)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var out bytes.Buffer
+	writer := writeFunc(func(p []byte) (int, error) {
+		cancel()
+		return out.Write(p)
+	})
+	result, err := Run(program, nil, writer, Options{Context: ctx})
+	var diag *Diagnostic
+	if !errors.As(err, &diag) || diag.Code != CodeCancelled ||
+		out.String() != "a" || result.Statistics.OutputBytes != 1 {
+		t.Fatalf("result %+v, output %q, error %v", result, out.String(), err)
 	}
 }

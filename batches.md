@@ -25,7 +25,7 @@ How to use this file:
 | 4 | Name resolution | Yes | | Yes |
 | 5 | Word memory, addresses and data layout | Yes | | Yes |  
 | 6 | Compiler and VM | Yes | ★ | Yes |  
-| 7 | Runtime library and full test suites | Yes | | No |
+| 7 | Runtime library and full test suites | Yes | | Yes |  
 | 8 | WebAssembly and demo page | Yes | | No |
 | 9 | Documentation and final review | Mostly docs | ★ | No |
 
@@ -478,6 +478,18 @@ resource limits.
 the approved profile semantics, and all pre-web requirements have passing  
 tests or explicit documented gaps. No example is labeled runnable/adapted  
 without a test.  
+
+**Verification outcome.** Both profiles pass `go test ./...`. The runtime  
+library, native acceptance suites and 96 fixtures for 92 inventoried manual  
+and tutorial examples are complete. Byte-exact checks cover hello world,  
+copy-loop input, formatted output and the 4,000-digit e−2 program. The  
+[requirements mapping](docs/requirements.md) records the verified cases and  
+the browser and final-review work.  
+
+**Estimated total project work completed is 90%.** Batches 1–6 accounted for  
+about 74%. The runtime, fixture suites and coverage reconciliation add about  
+16 percentage points. The remaining 10% covers WebAssembly and browser  
+verification in Batch 8 and final documentation and review in Batch 9.  
 
 ---
 

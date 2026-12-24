@@ -410,9 +410,3 @@ func TestVMCancellationAfterOutput(t *testing.T) {
 		t.Fatalf("result %+v, output %q, err %v", result, out.String(), err)
 	}
 }
-
-func TestVMUnavailableBuiltin(t *testing.T) {
-	program := compileExample(t, Thompson, "main() { extrn printf; printf(\"x\"); }")
-	_, err := Run(program, nil, nil, Options{})
-	requireDiagnostic(t, err, PhaseRuntime, CodeBuiltin, Position{"sample.b", 29, 1, 30})
-}

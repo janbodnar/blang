@@ -1,0 +1,1 @@
+main() putchar('a');
