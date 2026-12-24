@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kbman",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/kbman.html",
+    "final_url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/kbman.html",
+    "retrieved_utc": "2026-12-24T18:04:11.053215+00:00",
+    "bytes": 44208,
+    "sha256": "9e3b5d202aa6f9cde8c5be95240bad56ec887e0f3f2dd157c21d3ffd05e90c78",
+    "content_type": "text/html"
+  },
+  {
+    "id": "bref",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bref.html",
+    "final_url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bref.html",
+    "retrieved_utc": "2026-12-24T18:04:11.150516+00:00",
+    "bytes": 60927,
+    "sha256": "70aad8c1751361e8b74d67add8bb4b15b3ddbfd8a8dee9b5844ccdcae3c73d4d",
+    "content_type": "text/html"
+  },
+  {
+    "id": "btut",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/btut.html",
+    "final_url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/btut.html",
+    "retrieved_utc": "2026-12-24T18:04:11.222174+00:00",
+    "bytes": 51429,
+    "sha256": "af6c6c3ebe64fbf611cfa6caf341abd44dacdcd607c4e81e73e477fb9bb2730d",
+    "content_type": "text/html"
+  },
+  {
+    "id": "kbman-scan",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/kbman.pdf",
+    "retrieved_utc": "2026-12-24T18:04:56.181077+00:00",
+    "bytes": 996971,
+    "sha256": "69a07bac59df60a714c861475273d61c6173a50638ecb29044849170b5afce88"
+  },
+  {
+    "id": "bref-pdf",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bref.pdf",
+    "retrieved_utc": "2026-12-24T18:06:12.720813+00:00",
+    "bytes": 49202,
+    "sha256": "abb82757c5b2ca5c3289667120105ed775686b1b4d094ed2b1129cb44c4bbbb5"
+  },
+  {
+    "id": "btut-pdf",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/btut.pdf",
+    "retrieved_utc": "2026-12-24T18:06:13.113419+00:00",
+    "bytes": 43774,
+    "sha256": "3445ee48e03cdeb92543a787a732d5c2586105797f7c3c57810402b303036193"
+  }
+]

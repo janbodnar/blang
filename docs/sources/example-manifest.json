@@ -1,0 +1,1489 @@
+{
+  "counts": {
+    "T": 36,
+    "J": 62,
+    "K": 87
+  },
+  "rows": [
+    {
+      "id": "EX-T-001",
+      "section": "Syntax",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-002",
+      "section": "Canonical Syntax",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-003",
+      "section": "Comments and Character Sets",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-004",
+      "section": "3.0 values and Lvalues",
+      "description": "Expression-valued callee",
+      "status": "planned adapted",
+      "notes": "Add main, declarations, function/vector setup; test both conditional selections.",
+      "test": "TEST-EX-T-004"
+    },
+    {
+      "id": "EX-T-005",
+      "section": "3.0 values and Lvalues",
+      "description": "Indirect access",
+      "status": "planned adapted",
+      "notes": "Add initialized cell and pointer; retain case as printed only when a matching name is declared.",
+      "test": "TEST-EX-T-005"
+    },
+    {
+      "id": "EX-T-006",
+      "section": "3.0 values and Lvalues",
+      "description": "Address-of expression",
+      "status": "planned adapted",
+      "notes": "Add initialized cell and an assertion of its load through the address.",
+      "test": "TEST-EX-T-006"
+    },
+    {
+      "id": "EX-T-007",
+      "section": "4.11 Assignment Operators",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-008",
+      "section": "5.1 Conditional Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-009",
+      "section": "5.1 Conditional Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-010",
+      "section": "5.1 Conditional Statement",
+      "description": "Conditional desugaring sketch",
+      "status": "planned adapted",
+      "notes": "Replace metavariable statements and temporary name with explicit harness; compare both condition outcomes.",
+      "test": "TEST-EX-T-010"
+    },
+    {
+      "id": "EX-T-011",
+      "section": "5.3 While Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-012",
+      "section": "5.3 While Statement",
+      "description": "While desugaring sketch",
+      "status": "planned adapted",
+      "notes": "Replace metavariables and closing-bracket transcription typo, add loop harness; E-T-WHILE.",
+      "test": "TEST-EX-T-012"
+    },
+    {
+      "id": "EX-T-013",
+      "section": "5.4 Switch Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-014",
+      "section": "5.4 Switch Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-015",
+      "section": "5.5 Goto Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-016",
+      "section": "5.6 Return Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-017",
+      "section": "5.6 Return Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-018",
+      "section": "6.1 External Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-019",
+      "section": "6/2  Automatic Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-020",
+      "section": "6.3 Internal Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-021",
+      "section": "7.0 External Definitions",
+      "description": "Implicit startup sketch",
+      "status": "planned adapted",
+      "notes": "Test main entry/termination via host, not by inserting hidden calls into source.",
+      "test": "TEST-EX-T-021"
+    },
+    {
+      "id": "EX-T-022",
+      "section": "7.1 Simple Definition",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-023",
+      "section": "7.2 Vector Definitions",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-024",
+      "section": "7.3 Function Definitions",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-025",
+      "section": "9.1",
+      "description": "Recursive printn function",
+      "status": "planned adapted",
+      "notes": "Preserve function; add main and externally declared call harness, test0 and bases2/8/10. D-SELF; scan confirms omitted self extrn.",
+      "test": "TEST-EX-T-025"
+    },
+    {
+      "id": "EX-T-026",
+      "section": "9.2",
+      "description": "Four-thousand-digit e-minus-two program",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged. Use explicit high work budget (initial plan 1,000,000,000) and independently generated high-precision digit/spacing oracle; default50m may be insufficient. Check packed final newlines.",
+      "test": "TEST-EX-T-026"
+    },
+    {
+      "id": "EX-T-027",
+      "section": "9.3",
+      "description": "B implementation of printf",
+      "status": "planned adapted",
+      "notes": "Restore scan-confirmed quote/zero/ten/parenthesis transcription and missing j=0; add printn and main. Test supplied B printf rather than builtin, with bounded data arity and argument walking. E-T-PRINTF.",
+      "test": "TEST-EX-T-027"
+    },
+    {
+      "id": "EX-T-028",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-029",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-030",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-031",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-032",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-033",
+      "section": "10.0 Usage",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-034",
+      "section": "12.0 Implementation and Debugging",
+      "description": "Threaded-code arithmetic illustration",
+      "status": "planned adapted",
+      "notes": "Shorten illustrative automatic (over eight characters), declare names and use B numeric syntax to test addition/assignment; assembler instructions excluded. PDP assembler decimal notation is not a B floating literal.",
+      "test": "TEST-EX-T-034"
+    },
+    {
+      "id": "EX-T-035",
+      "section": "13.0 Nasties",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-T-036",
+      "section": "Diagnostics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-001",
+      "section": "2.0 Syntax",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-002",
+      "section": "2.2 Comments and Character Sets",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-003",
+      "section": "3.0 Rvalues and Lvalues",
+      "description": "Call with arithmetic/subscript argument",
+      "status": "planned adapted",
+      "notes": "Add functions, cells, vector and main; deterministic values.",
+      "test": "TEST-EX-J-003"
+    },
+    {
+      "id": "EX-J-004",
+      "section": "3.0 Rvalues and Lvalues",
+      "description": "Simple assignment",
+      "status": "planned adapted",
+      "notes": "Add declared cells and assertion.",
+      "test": "TEST-EX-J-004"
+    },
+    {
+      "id": "EX-J-005",
+      "section": "3.0 Rvalues and Lvalues",
+      "description": "Three illegal lvalue examples",
+      "status": "planned adapted",
+      "notes": "Three negative compile fixtures, with surrounding declarations to isolate lvalue diagnostics.",
+      "test": "TEST-EX-J-005"
+    },
+    {
+      "id": "EX-J-006",
+      "section": "3.0 Rvalues and Lvalues",
+      "description": "Absolute word-address store",
+      "status": "planned adapted",
+      "notes": "Add a declared source value; core memory harness validates address3 store without assuming an OS address map.",
+      "test": "TEST-EX-J-006"
+    },
+    {
+      "id": "EX-J-007",
+      "section": "4.0 Expression Evaluation",
+      "description": "Unspecified function-call order",
+      "status": "planned adapted",
+      "notes": "Add functions with visible effects; tag left-to-right result as policy, not historical conformance.",
+      "test": "TEST-EX-J-007"
+    },
+    {
+      "id": "EX-J-008",
+      "section": "5.2 Conditional Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-009",
+      "section": "5.2 Conditional Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-010",
+      "section": "5.2 Conditional Statement",
+      "description": "Minimum by if/else",
+      "status": "planned adapted",
+      "notes": "Add scalar declarations, both branches and output assertion.",
+      "test": "TEST-EX-J-010"
+    },
+    {
+      "id": "EX-J-011",
+      "section": "5.3 While Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-012",
+      "section": "5.3 While Statement",
+      "description": "Countdown call loop",
+      "status": "planned adapted",
+      "notes": "Add i and counting function; expect ten calls and post-loop i=-1.",
+      "test": "TEST-EX-J-012"
+    },
+    {
+      "id": "EX-J-013",
+      "section": "5.3 While Statement",
+      "description": "Sentinel vector search",
+      "status": "planned adapted",
+      "notes": "Add initialized vector and initial i; assert found index.",
+      "test": "TEST-EX-J-013"
+    },
+    {
+      "id": "EX-J-014",
+      "section": "5.4 Switch Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-015",
+      "section": "5.4 Switch Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-016",
+      "section": "5.4 Switch Statement",
+      "description": "Switch fallthrough fragment",
+      "status": "planned adapted",
+      "notes": "Wrap x/y/z with initialized values; test a/b/no-match paths.",
+      "test": "TEST-EX-J-016"
+    },
+    {
+      "id": "EX-J-017",
+      "section": "5.4 Switch Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-018",
+      "section": "5.5 Goto Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-019",
+      "section": "5.6 Break Statement",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-020",
+      "section": "5.6 Break Statement",
+      "description": "Nested while/switch break sketch",
+      "status": "planned adapted",
+      "notes": "Replace ellipsis with finite harness and repair brace/label placement explicitly to match compound-body prose. Retain printed destination inconsistency in provenance; E-J-BREAK. Separate literal-policy edge tests.",
+      "test": "TEST-EX-J-020"
+    },
+    {
+      "id": "EX-J-021",
+      "section": "5.7 Return Statement",
+      "description": "Bare return fragment",
+      "status": "planned adapted",
+      "notes": "Add function/main and test chosen zero return.",
+      "test": "TEST-EX-J-021"
+    },
+    {
+      "id": "EX-J-022",
+      "section": "5.7 Return Statement",
+      "description": "Value return fragment",
+      "status": "planned adapted",
+      "notes": "Replace metavariable expression with deterministic value; add function/main.",
+      "test": "TEST-EX-J-022"
+    },
+    {
+      "id": "EX-J-023",
+      "section": "6.1 External Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-024",
+      "section": "6.2 Automatic Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-025",
+      "section": "6.2 Automatic Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-026",
+      "section": "6.2 Automatic Declaration",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-027",
+      "section": "6.3 Internal Declaration",
+      "description": "Label-definition typo",
+      "status": "planned adapted",
+      "notes": "Negative semicolon-as-label check plus adapted colon label in a function. E-J-LABEL; do not treat printed typo as alternate syntax.",
+      "test": "TEST-EX-J-027"
+    },
+    {
+      "id": "EX-J-028",
+      "section": "7.0 External Definitions",
+      "description": "Implicit startup sketch",
+      "status": "planned adapted",
+      "notes": "Host entry/termination test; no VM dependency on replaceable exit cell.",
+      "test": "TEST-EX-J-028"
+    },
+    {
+      "id": "EX-J-029",
+      "section": "7.1 Simple Definition",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-030",
+      "section": "7.1 Simple Definition",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-031",
+      "section": "7.2 Vector Definitions",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-032",
+      "section": "7.3 Function Definitions",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-033",
+      "section": "7.3 Function Definitions",
+      "description": "Minimum function",
+      "status": "planned adapted",
+      "notes": "Preserve min; add main and calls for lesser/equal/greater cases.",
+      "test": "TEST-EX-J-033"
+    },
+    {
+      "id": "EX-J-034",
+      "section": "8.1 Input/Output Routines",
+      "description": "Line-copy loop",
+      "status": "planned adapted",
+      "notes": "Add main; finite input including newline; output includes delimiter newline. Separate EOF-copy subset from EX-J-043.",
+      "test": "TEST-EX-J-034"
+    },
+    {
+      "id": "EX-J-035",
+      "section": "8.1 Input/Output Routines",
+      "description": "Getstr/putstr line-copy fragment",
+      "status": "excluded",
+      "notes": "Excluded getstr/putstr builtins; a supplied B implementation would require a separately labeled adaptation.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-036",
+      "section": "8.1 Input/Output Routines",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-037",
+      "section": "8.1 Input/Output Routines",
+      "description": "Four-conversion printf call",
+      "status": "planned adapted",
+      "notes": "Add main; exact line including newline. Same example repeated by EX-K-084.",
+      "test": "TEST-EX-J-037"
+    },
+    {
+      "id": "EX-J-038",
+      "section": "8.1 Input/Output Routines",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-039",
+      "section": "8.1 Input/Output Routines",
+      "description": "Formatted filesystem command",
+      "status": "excluded",
+      "notes": "Excluded wr.unit/system/filesystem facilities; no command is run.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-040",
+      "section": "8.1 Input/Output Routines",
+      "description": "I/O error-mode call",
+      "status": "excluded",
+      "notes": "Excluded ioerrors runtime; syntax can be covered by ordinary call parser tests without claiming runtime support.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-041",
+      "section": "8.2 Useful Routines",
+      "description": "Argument scanner calls",
+      "status": "excluded",
+      "notes": "Excluded getarg builtin; no executable example promised.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-042",
+      "section": "8.2 Useful Routines",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-043",
+      "section": "9.1 (unnumbered)",
+      "description": "Command-line-driven file copier",
+      "status": "excluded",
+      "notes": "Excluded reread/getstr/getarg/openr/openw and MH-TSS command-line units. Keep unmodified program excluded; see EX-J-043A subset.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-044",
+      "section": "9.2 (unnumbered)",
+      "description": "Comma-separated signed integer conversion",
+      "status": "planned adapted",
+      "notes": "Add main/vector and correct O/0, C/c, comment ends, j = -1 spacing and sign = 1. Test negatives, spaces, delimiters and syntax error; semantic repairs recorded E-J-CONVERT.",
+      "test": "TEST-EX-J-044"
+    },
+    {
+      "id": "EX-J-045",
+      "section": "9.3",
+      "description": "In-place lowercase function",
+      "status": "planned adapted",
+      "notes": "Repair lchar commas, add writable input/main; mixed-case and nonletter assertions. E-J-LOWER.",
+      "test": "TEST-EX-J-045"
+    },
+    {
+      "id": "EX-J-046",
+      "section": "9.4",
+      "description": "Error-message table and unit-saving function",
+      "status": "excluded",
+      "notes": "Excluded wr.unit redirection; broken printf delimiter recorded E-J-SNIDE. See separate EX-J-046A stdout-only adaptation; vector-of-strings syntax still covered.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-047",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-048",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-049",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-050",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-051",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-052",
+      "section": "10.0 Compiling and executing programs in MH-TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-053",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-054",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-055",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-056",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-057",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-058",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-059",
+      "section": "11.0 Advanced Topics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-060",
+      "section": "12.0 Nasties",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-J-061",
+      "section": "12.0 Nasties",
+      "description": "Truth-context AND example",
+      "status": "planned adapted",
+      "notes": "Add main/declarations/label and test nonzero low-bit mismatch. D-TRUTH-SCOPE.",
+      "test": "TEST-EX-J-061"
+    },
+    {
+      "id": "EX-J-062",
+      "section": "12.0 Nasties",
+      "description": "Explicit bitwise comparison boundary",
+      "status": "planned adapted",
+      "notes": "Correct O to0; same harness as61, distinguish zero bit-pattern from logical truth.",
+      "test": "TEST-EX-J-062"
+    },
+    {
+      "id": "EX-K-001",
+      "section": "2. General Layout of Programs",
+      "description": "Three-function program skeleton",
+      "status": "planned adapted",
+      "notes": "Replace placeholder statements with null bodies; parse program, exercise main; do not infer useful runtime behavior from placeholders.",
+      "test": "TEST-EX-K-001"
+    },
+    {
+      "id": "EX-K-002",
+      "section": "3. Compiling and Running B Programs",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-003",
+      "section": "3. Compiling and Running B Programs",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-004",
+      "section": "4.  A Working B Program; Variables",
+      "description": "Sum of three scalars",
+      "status": "planned adapted",
+      "notes": "Add the tutorial\u2019s putnumb definition from \u00a730 (not an extra builtin); expect6.",
+      "test": "TEST-EX-K-004"
+    },
+    {
+      "id": "EX-K-005",
+      "section": "5. Arithmetic; Octal Numbers",
+      "description": "Remainder assignment",
+      "status": "planned adapted",
+      "notes": "Add main, declarations, positive operands and semicolon.",
+      "test": "TEST-EX-K-005"
+    },
+    {
+      "id": "EX-K-006",
+      "section": "6. Characters; putchar; Newline",
+      "description": "Packed greeting program",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; expect greeting plus newline.",
+      "test": "TEST-EX-K-006"
+    },
+    {
+      "id": "EX-K-007",
+      "section": "6. Characters; putchar; Newline",
+      "description": "Character uppercase arithmetic",
+      "status": "planned adapted",
+      "notes": "Add scalar and main; assert ASCII offset result.",
+      "test": "TEST-EX-K-007"
+    },
+    {
+      "id": "EX-K-008",
+      "section": "7. External Variables",
+      "description": "External-variable hello world",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; exact hello-world bytes with final newline.",
+      "test": "TEST-EX-K-008"
+    },
+    {
+      "id": "EX-K-009",
+      "section": "8. Functions",
+      "description": "Two-argument helper hello world",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; exact hello-world bytes.",
+      "test": "TEST-EX-K-009"
+    },
+    {
+      "id": "EX-K-010",
+      "section": "8. Functions",
+      "description": "Literal-argument helper call",
+      "status": "planned adapted",
+      "notes": "Remove explanatory placeholder, add put2char definition/main and expected packed output.",
+      "test": "TEST-EX-K-010"
+    },
+    {
+      "id": "EX-K-011",
+      "section": "9. Input; getchar",
+      "description": "One-character input/output program",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; one known input byte; EOF handled separately by runtime tests.",
+      "test": "TEST-EX-K-011"
+    },
+    {
+      "id": "EX-K-012",
+      "section": "10. Relational Operators",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-013",
+      "section": "11 if; goto; Labels; Comments",
+      "description": "Goto-driven line copier",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; finite input ending newline; assert full line copy.",
+      "test": "TEST-EX-K-013"
+    },
+    {
+      "id": "EX-K-014",
+      "section": "11 if; goto; Labels; Comments",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-015",
+      "section": "12. Compound Statements",
+      "description": "Compound interchange fragment",
+      "status": "planned adapted",
+      "notes": "Add declared scalars/main; cover taken/not-taken branches.",
+      "test": "TEST-EX-K-015"
+    },
+    {
+      "id": "EX-K-016",
+      "section": "13. Function Nesting",
+      "description": "Nested input/output with saved result",
+      "status": "planned adapted",
+      "notes": "Wrap loop in main with c; input ending newline.",
+      "test": "TEST-EX-K-016"
+    },
+    {
+      "id": "EX-K-017",
+      "section": "13. Function Nesting",
+      "description": "Nested input/output without saved result",
+      "status": "planned adapted",
+      "notes": "Wrap label/conditional in main; input ending newline.",
+      "test": "TEST-EX-K-017"
+    },
+    {
+      "id": "EX-K-018",
+      "section": "14. While statement; Assignment within an Expression",
+      "description": "While-driven line copier",
+      "status": "planned adapted",
+      "notes": "Add main/c; delimiter newline intentionally not printed.",
+      "test": "TEST-EX-K-018"
+    },
+    {
+      "id": "EX-K-019",
+      "section": "14. While statement; Assignment within an Expression",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-020",
+      "section": "14. While statement; Assignment within an Expression",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-021",
+      "section": "14. While statement; Assignment within an Expression",
+      "description": "Chained assignment/calls",
+      "status": "planned adapted",
+      "notes": "Add functions, declarations and semicolon; order assertions are policy tests.",
+      "test": "TEST-EX-K-021"
+    },
+    {
+      "id": "EX-K-022",
+      "section": "14. While statement; Assignment within an Expression",
+      "description": "Assignment-precedence counterexample",
+      "status": "planned adapted",
+      "notes": "Add main/c and semicolon; assert0/1 rather than input byte.",
+      "test": "TEST-EX-K-022"
+    },
+    {
+      "id": "EX-K-023",
+      "section": "15. More on Whiles; Null Statement; exit",
+      "description": "Blank-to-newline conversion program",
+      "status": "planned runnable",
+      "notes": "Complete program planned unchanged; bounded input with terminating newline; test exit path and repeated spaces.",
+      "test": "TEST-EX-K-023"
+    },
+    {
+      "id": "EX-K-024",
+      "section": "15. More on Whiles; Null Statement; exit",
+      "description": "Infinite-loop skeleton",
+      "status": "planned adapted",
+      "notes": "Replace placeholder by null statement; expect E_STEP_LIMIT with small budget.",
+      "test": "TEST-EX-K-024"
+    },
+    {
+      "id": "EX-K-025",
+      "section": "16. Else Clause; Conditional expressions",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-026",
+      "section": "16. Else Clause; Conditional expressions",
+      "description": "If/else minimum fragment",
+      "status": "planned adapted",
+      "notes": "Add declarations/main and both branch oracles.",
+      "test": "TEST-EX-K-026"
+    },
+    {
+      "id": "EX-K-027",
+      "section": "16. Else Clause; Conditional expressions",
+      "description": "Else-if ladder skeleton",
+      "status": "planned adapted",
+      "notes": "Replace placeholder conditions/bodies with explicit constants/effects, assert one branch.",
+      "test": "TEST-EX-K-027"
+    },
+    {
+      "id": "EX-K-028",
+      "section": "16. Else Clause; Conditional expressions",
+      "description": "Conditional-expression minimum",
+      "status": "planned adapted",
+      "notes": "Add declarations/main; compare both arms.",
+      "test": "TEST-EX-K-028"
+    },
+    {
+      "id": "EX-K-029",
+      "section": "17. Unary Operators",
+      "description": "Newline character counter",
+      "status": "planned adapted",
+      "notes": "Wrap in main and report k; terminating newline is not counted.",
+      "test": "TEST-EX-K-029"
+    },
+    {
+      "id": "EX-K-030",
+      "section": "17. Unary Operators",
+      "description": "Postfix increment expression",
+      "status": "planned adapted",
+      "notes": "Add initialized k, main and semicolon; assert old result/new cell.",
+      "test": "TEST-EX-K-030"
+    },
+    {
+      "id": "EX-K-031",
+      "section": "17. Unary Operators",
+      "description": "Prefix increment assignment",
+      "status": "planned adapted",
+      "notes": "Add initialized k/x, main and semicolon.",
+      "test": "TEST-EX-K-031"
+    },
+    {
+      "id": "EX-K-032",
+      "section": "17. Unary Operators",
+      "description": "Postfix increment assignment",
+      "status": "planned adapted",
+      "notes": "Add initialized k/x, main and semicolon.",
+      "test": "TEST-EX-K-032"
+    },
+    {
+      "id": "EX-K-033",
+      "section": "18. Bit Operators",
+      "description": "Four-character packing loop",
+      "status": "planned adapted",
+      "notes": "Correct o to0, declare c/i and main; finite four-byte input; E-K-ZERO.",
+      "test": "TEST-EX-K-033"
+    },
+    {
+      "id": "EX-K-034",
+      "section": "18. Bit Operators",
+      "description": "Complement/mask expression",
+      "status": "planned adapted",
+      "notes": "Add initialized x/y/main and semicolon.",
+      "test": "TEST-EX-K-034"
+    },
+    {
+      "id": "EX-K-035",
+      "section": "18. Bit Operators",
+      "description": "Low-bit mask assignment",
+      "status": "planned adapted",
+      "notes": "Add initialized x/main and semicolon.",
+      "test": "TEST-EX-K-035"
+    },
+    {
+      "id": "EX-K-036",
+      "section": "19. Assignment operators",
+      "description": "Subtract assignment with spacing",
+      "status": "planned adapted",
+      "notes": "Add initialized x/main and semicolon.",
+      "test": "TEST-EX-K-036"
+    },
+    {
+      "id": "EX-K-037",
+      "section": "19. Assignment operators",
+      "description": "Simple assignment of negative value",
+      "status": "planned adapted",
+      "notes": "Add initialized x/main and semicolon.",
+      "test": "TEST-EX-K-037"
+    },
+    {
+      "id": "EX-K-038",
+      "section": "19. Assignment operators",
+      "description": "Repeated subtract-assignment example",
+      "status": "planned adapted",
+      "notes": "Separate coverage row; reuse same fixture oracle as36 without claiming a second test exists.",
+      "test": "TEST-EX-K-038"
+    },
+    {
+      "id": "EX-K-039",
+      "section": "19. Assignment operators",
+      "description": "Unspaced subtract assignment",
+      "status": "planned adapted",
+      "notes": "Add initialized x/main and semicolon; lexer contrast with37.",
+      "test": "TEST-EX-K-039"
+    },
+    {
+      "id": "EX-K-040",
+      "section": "19. Assignment operators",
+      "description": "Shift-then-or assignment",
+      "status": "planned adapted",
+      "notes": "Add operands/main and semicolon; choose values separating it from41.",
+      "test": "TEST-EX-K-040"
+    },
+    {
+      "id": "EX-K-041",
+      "section": "19. Assignment operators",
+      "description": "Shift-count expression compound assignment",
+      "status": "planned adapted",
+      "notes": "Same operands as40; verify lower binding strength of assignment.",
+      "test": "TEST-EX-K-041"
+    },
+    {
+      "id": "EX-K-042",
+      "section": "19. Assignment operators",
+      "description": "Compound-assignment packing loop",
+      "status": "planned adapted",
+      "notes": "Add c/i/main; compare resulting packed word with33.",
+      "test": "TEST-EX-K-042"
+    },
+    {
+      "id": "EX-K-043",
+      "section": "20. Vectors",
+      "description": "Auto-vector declaration",
+      "status": "planned adapted",
+      "notes": "Wrap in function with following null statement; verify11 element words plus pointer cell.",
+      "test": "TEST-EX-K-043"
+    },
+    {
+      "id": "EX-K-044",
+      "section": "20. Vectors",
+      "description": "Vector-summing loop",
+      "status": "planned adapted",
+      "notes": "Correct o/0,V/v; add vector/extent/main; E-K-ZERO.",
+      "test": "TEST-EX-K-044"
+    },
+    {
+      "id": "EX-K-045",
+      "section": "20. Vectors",
+      "description": "Sentinel vector search",
+      "status": "planned adapted",
+      "notes": "Initialize vector; wrap fragment/main and assert index.",
+      "test": "TEST-EX-K-045"
+    },
+    {
+      "id": "EX-K-046",
+      "section": "21. External Vectors",
+      "description": "Vector extrn declaration",
+      "status": "planned adapted",
+      "notes": "Provide external definition/main and following statement.",
+      "test": "TEST-EX-K-046"
+    },
+    {
+      "id": "EX-K-047",
+      "section": "21. External Vectors",
+      "description": "External vector definition",
+      "status": "planned adapted",
+      "notes": "Add main/extrn and layout check.",
+      "test": "TEST-EX-K-047"
+    },
+    {
+      "id": "EX-K-048",
+      "section": "21. External Vectors",
+      "description": "Initialized external vector",
+      "status": "planned adapted",
+      "notes": "Add main/extrn, verify first five values and chosen zero tail.",
+      "test": "TEST-EX-K-048"
+    },
+    {
+      "id": "EX-K-049",
+      "section": "22. Addressing",
+      "description": "Pointer-aliasing illustration",
+      "status": "planned adapted",
+      "notes": "Replace placeholders with concrete assignments; add main and assert both pointers see new vector data.",
+      "test": "TEST-EX-K-049"
+    },
+    {
+      "id": "EX-K-050",
+      "section": "22. Addressing",
+      "description": "Subscript/indirection identities",
+      "status": "planned adapted",
+      "notes": "Convert the three prose equations into assertion fixtures with declared vector.",
+      "test": "TEST-EX-K-050"
+    },
+    {
+      "id": "EX-K-051",
+      "section": "23. Strings",
+      "description": "String-literal illustration",
+      "status": "planned adapted",
+      "notes": "Wrap as expression/argument and verify packed layout; not a whole program.",
+      "test": "TEST-EX-K-051"
+    },
+    {
+      "id": "EX-K-052",
+      "section": "23. Strings",
+      "description": "String with implicit EOT",
+      "status": "planned adapted",
+      "notes": "Add main and inspect six characters including sentinel.",
+      "test": "TEST-EX-K-052"
+    },
+    {
+      "id": "EX-K-053",
+      "section": "23. Strings",
+      "description": "Escaped double-quote string",
+      "status": "planned adapted",
+      "notes": "Add main/printf and expected quote bytes.",
+      "test": "TEST-EX-K-053"
+    },
+    {
+      "id": "EX-K-054",
+      "section": "23. Strings",
+      "description": "String-valued static initializers",
+      "status": "planned adapted",
+      "notes": "Repair closing delimiter of b; add main/extrn and string/vector checks; E-K-STRING.",
+      "test": "TEST-EX-K-054"
+    },
+    {
+      "id": "EX-K-055",
+      "section": "23. Strings",
+      "description": "String-copy function",
+      "status": "planned adapted",
+      "notes": "Preserve function body (sl is its consistent parameter spelling); add main and destination storage, test EOT copying.",
+      "test": "TEST-EX-K-055"
+    },
+    {
+      "id": "EX-K-056",
+      "section": "24. Return statement",
+      "description": "Multi-statement B char function",
+      "status": "planned adapted",
+      "notes": "Provide main; user definition overrides char builtin. Assert indices0..4 against independent expected slots.",
+      "test": "TEST-EX-K-056"
+    },
+    {
+      "id": "EX-K-057",
+      "section": "24. Return statement",
+      "description": "Single-statement B char function",
+      "status": "planned adapted",
+      "notes": "Same harness as56; tests noncompound function body.",
+      "test": "TEST-EX-K-057"
+    },
+    {
+      "id": "EX-K-058",
+      "section": "25. Other String Functions",
+      "description": "B getstr function",
+      "status": "planned adapted",
+      "notes": "Add i=0 explicitly, main and writable buffer; finite newline input. B implementation supplied by source, not a new builtin; E-K-GETSTR.",
+      "test": "TEST-EX-K-058"
+    },
+    {
+      "id": "EX-K-059",
+      "section": "25. Other String Functions",
+      "description": "Getstr/putstr line-copy fragment",
+      "status": "planned adapted",
+      "notes": "Add main and B getstr/putstr definitions; putstr is otherwise out of scope. Use adapted initialized getstr from58.",
+      "test": "TEST-EX-K-059"
+    },
+    {
+      "id": "EX-K-060",
+      "section": "26. Switch statement; break",
+      "description": "Text-editor switch fragment",
+      "status": "planned adapted",
+      "notes": "Add c/main and deterministic print/subs/delete/error stub functions, finite input; retain goto pr semantics and stacked cases.",
+      "test": "TEST-EX-K-060"
+    },
+    {
+      "id": "EX-K-061",
+      "section": "26. Switch statement; break",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-062",
+      "section": "26. Switch statement; break",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-063",
+      "section": "28. Lots More on IO",
+      "description": "File input-unit call",
+      "status": "excluded",
+      "notes": "Excluded openr/filesystem runtime.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-064",
+      "section": "28. Lots More on IO",
+      "description": "File output-unit call",
+      "status": "excluded",
+      "notes": "Excluded openw/filesystem runtime.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-065",
+      "section": "28. Lots More on IO",
+      "description": "Prompt/flush/read fragment",
+      "status": "excluded",
+      "notes": "Excluded putstr/flush/getstr I/O buffering; no unchanged runtime test promised.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-066",
+      "section": "28. Lots More on IO",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-067",
+      "section": "28. Lots More on IO",
+      "description": "Command-line reread fragment",
+      "status": "excluded",
+      "notes": "Excluded reread and historical command-line retrieval.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-068",
+      "section": "29. System Call from TSS",
+      "description": "System command invocation",
+      "status": "excluded",
+      "notes": "Excluded system/external command execution.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-069",
+      "section": "29. System Call from TSS",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-070",
+      "section": "29. System Call from TSS",
+      "description": "Formatted system-unit command",
+      "status": "excluded",
+      "notes": "Excluded wr.unit/system execution; malformed delimiter also noted, no invocation promised.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-071",
+      "section": "30. Recursion",
+      "description": "Recursive decimal putnumb function",
+      "status": "planned adapted",
+      "notes": "Preserve function; add main and test0/positive values; library function not assumed predefined.",
+      "test": "TEST-EX-K-071"
+    },
+    {
+      "id": "EX-K-072",
+      "section": "31. Argument Passing for Functions",
+      "description": "By-value swap counterexample",
+      "status": "planned adapted",
+      "notes": "Add main and unchanged-arguments oracle; program illustrates failure intentionally.",
+      "test": "TEST-EX-K-072"
+    },
+    {
+      "id": "EX-K-073",
+      "section": "31. Argument Passing for Functions",
+      "description": "Address arguments to flip",
+      "status": "planned adapted",
+      "notes": "Use pointer-swap harness; distinguish printed defective body from repaired swap (74).",
+      "test": "TEST-EX-K-073"
+    },
+    {
+      "id": "EX-K-074",
+      "section": "31. Argument Passing for Functions",
+      "description": "Printed pointer-swap defect",
+      "status": "planned adapted",
+      "notes": "Test printed body yields both original y values, then a separately labeled repair saving *x exchanges them. Add main. E-K-FLIP; not a scan-confirmed fix.",
+      "test": "TEST-EX-K-074"
+    },
+    {
+      "id": "EX-K-075",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Foreign-function call template",
+      "status": "excluded",
+      "notes": "Excluded callf/Fortran/GMAP interop.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-076",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Illegal address-of-constant foreign call",
+      "status": "planned adapted",
+      "notes": "Compile-only negative fixture isolating &0 lvalue error; do not execute external callf.",
+      "test": "TEST-EX-K-076"
+    },
+    {
+      "id": "EX-K-077",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Addressable time-call workaround",
+      "status": "excluded",
+      "notes": "Excluded callf/itimez host dependency; ordinary pointer passing covered elsewhere.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-078",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Foreign floating-result counterexample",
+      "status": "excluded",
+      "notes": "Excluded callf/sin and foreign result conventions.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-079",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Foreign explicit-output call",
+      "status": "excluded",
+      "notes": "Excluded callf/sin2; ordinary address arguments covered elsewhere.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-080",
+      "section": "32. Calling Fortran and GMAP Subroutines from B Programs",
+      "description": "Fortran wrapper function",
+      "status": "excluded",
+      "notes": "Excluded non-B Fortran code/interoperability.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-081",
+      "section": "Appendix A: B Compiler Diagnostics",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-082",
+      "section": "Appendix B:  Escape Sequences and Typography",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-083",
+      "section": "Appendix C: printf for Formatted IO",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-084",
+      "section": "Appendix C: printf for Formatted IO",
+      "description": "Four-conversion printf call",
+      "status": "planned adapted",
+      "notes": "Wrap in main; duplicate of J \u00a78.1 example, exact output/newline.",
+      "test": "TEST-EX-K-084"
+    },
+    {
+      "id": "EX-K-085",
+      "section": "Appendix C: printf for Formatted IO",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-086",
+      "section": "Appendix C: printf for Formatted IO",
+      "description": "Formatted filesystem command",
+      "status": "excluded",
+      "notes": "Excluded wr.unit/system/filesystem side effects; no command is run.",
+      "test": "\u2014"
+    },
+    {
+      "id": "EX-K-087",
+      "section": "Appendix D: Binding Strength of Operators",
+      "description": "Syntax, reference, output or toolchain display",
+      "status": "excluded (non-program)",
+      "notes": "Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded.",
+      "test": "\u2014"
+    }
+  ]
+}
