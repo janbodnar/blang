@@ -2,8 +2,9 @@
 
 **Batch 1 revision, 2026-12-24 — approved by Jan.** The conformance records,  
 grammar, provenance, example inventory and requirement mapping have been  
-prepared. See `BATCH1-REVIEW.md` for approval and the batch plan for  
-implementation progress. Decision references below resolve the earlier  
+reviewed against the completed implementation in Batch 9. See  
+[BATCH1-REVIEW.md](BATCH1-REVIEW.md) for approval and the  
+[final review](docs/requirements.md#final-review-gaps-and-exclusions) for results. Decision references below resolve the earlier  
 verification questions without claiming that source-silent policies are  
 historical facts.  
 
@@ -109,7 +110,7 @@ actual language deviation.
 ## 1. Deliverables  
 
 ```
-bcomp/
+blang/  
 ├── b/                  # core: no direct os.Stdin/os.Stdout access
 │   ├── profile.go      # the two profiles and their feature tables (section 2)
 │   ├── lexer.go
@@ -122,7 +123,7 @@ bcomp/
 │   ├── compiler.go     # AST -> VM code
 │   ├── vm.go           # word-addressed virtual machine
 │   └── runtime.go      # library, per profile (section 9)
-├── cmd/b/main.go       # desktop CLI
+├── cmd/blang/main.go   # desktop CLI  
 ├── wasm/main.go        # WebAssembly entry: bRun(source, input, profile, options?)
 ├── web/                # index.html, worker.js, Go wasm support and demo assets
 ├── testdata/
@@ -135,12 +136,14 @@ bcomp/
 └── README.md
 ```
 
-**CLI — R-CLI:** `b tokens`, `b ast`, `b dis`, and `b run` all accept  
-`--profile=thompson|johnson` before the file name; the default is `thompson`.  
-`b run` also accepts `--max-steps`, `--max-memory`, `--max-depth`, and  
+**CLI — R-CLI:** The `blang` executable provides `tokens`, `ast`, `dis` and  
+`run`. All commands accept `--profile=thompson|johnson` before the file  
+name. The default is `thompson`.  
+`blang run` also accepts `--max-steps`, `--max-memory`, `--max-depth`, and  
 `--max-output`, with section 10 defaults. Reject unknown profiles, flags,  
-missing files and nonpositive limits. Source comes from the named file;  
-program input comes from standard input. Program output goes to stdout;  
+missing file arguments and nonpositive limits. A file read failure is an I/O  
+error. Source comes from the named file and program input comes from  
+standard input. Program output goes to stdout.  
 diagnostics/warnings go to stderr. Exit status: 0 for normal  
 completion/`exit()`, 1 for compile/runtime/I/O failure, 2 for CLI usage  
 errors. `ast`, `tokens` and `dis` print their requested representation to  
@@ -152,15 +155,16 @@ available for diagnostics. Input and output use `io.Reader` and `io.Writer`.
 Options contain limits and a `context.Context` for cancellation. Return  
 structured diagnostics (phase, stable code, filename, line, column, message),  
 warnings, execution statistics and any error. The core never reads/writes  
-process streams, calls `os.Exit`, or depends on browser APIs. Exact Go type  
-names may vary; document them once chosen.  
+process streams, calls `os.Exit`, or depends on browser APIs. The  
+[README](README.md#go-api) lists the implemented types and signatures.  
 
 **WebAssembly — R-WEB:** input is passed in as a string up front. Run the  
 compiler and VM in a **Web Worker**, never on the UI thread.  
 `bRun(source, input, profile, options?)` returns a serializable result with  
-output (including partial output on failure), diagnostics, error and  
-statistics. The page has a Cancel button; cancellation terminates the worker  
-and creates a fresh one for the next run. Disable overlapping Run requests,  
+output (including partial output on failure), diagnostics, error,  
+statistics, and the entry return word. The page has a Cancel button.  
+Cancellation terminates the worker and discards the active request. The next  
+run starts a fresh worker. Disable overlapping Run requests,  
 clear stale results, and reset program memory/input/output on every run.  
 Report worker initialization failures. Apply the same defaults and semantics  
 as CLI (sections 3.5 and 10), with configurable lower limits permitted. Build  

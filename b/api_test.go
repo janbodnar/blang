@@ -52,6 +52,27 @@ func TestOptions(t *testing.T) {
 	}
 }
 
+func TestRunInitializationStatistics(t *testing.T) {
+	// API-RESULT / LIMIT-WORK: backing-store work counts even if the next
+	// initialization charge exceeds the budget. No code has executed yet.
+	for _, profile := range []Profile{Thompson, Johnson} {
+		t.Run(string(profile), func(t *testing.T) {
+			program, err := Compile(Source{Text: "main() ;"}, profile, Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			const capacity = 64
+			result, err := Run(program, nil, nil, Options{
+				MaxMemory: capacity, MaxSteps: capacity,
+			})
+			requireDiagnostic(t, err, PhaseRuntime, CodeStepLimit, Position{})
+			if result != (Result{Statistics: Statistics{WorkUnits: capacity}}) {
+				t.Fatalf("initialization failure returned %+v, want %d work units only", result, capacity)
+			}
+		})
+	}
+}
+
 func TestDiagnosticContract(t *testing.T) {
 	// API-RESULT / DIAG-CODES / DIAG-POSITION for lex and host phases.
 	_, err := Lex(nil, Source{Filename: "file.b", Text: "\r\n\t@"}, Thompson)

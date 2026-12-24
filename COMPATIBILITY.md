@@ -1,4 +1,4 @@
-# Compatibility and decision register — batch 1  
+# Compatibility and decision register  
 
 **Status: approved by Jan on 2026-12-24.** Created 2026-12-24 against spec v3,  
 batch-1 revision. Implementation and test status are recorded in  
@@ -44,8 +44,8 @@ process.
 **Rationale / limits:** Targets a documented language, not an emulator of  
 toolchain defects. Conflicting new evidence reopens the affected decision.  
 
-**Requirements:** R-EVIDENCE R-SOURCES R-DOCS. **Planned tests:**  
-DOC-AUTHORITY DOC-TRACE. All planned; none run.  
+**Requirements:** R-EVIDENCE R-SOURCES R-DOCS. **Test groups:**  
+DOC-AUTHORITY DOC-TRACE.  
 
 ## D-WORD — both  
 
@@ -61,8 +61,8 @@ Compute large 36-bit products without losing the low 36 bits.
 **Rationale / limits:** Width and zero-fill are conformance facts; wraparound  
 and the portable representation are chosen policies.  
 
-**Requirements:** R-PROFILE R-ARITH. **Planned tests:** WORD-WIDTH WORD-WRAP  
-WORD-PRODUCT WORD-COMPARE. All planned; none run.  
+**Requirements:** R-PROFILE R-ARITH. **Test groups:** WORD-WIDTH WORD-WRAP  
+WORD-PRODUCT WORD-COMPARE.  
 
 ## D-DIVISION — both  
 
@@ -76,8 +76,8 @@ a=q*b+r. Zero divisor: E_DIV_ZERO. min/-1 returns min, remainder zero.
 **Rationale / limits:** Deterministic extension of the documented  
 positive/exact cases.  
 
-**Requirements:** R-ARITH. **Planned tests:** ARITH-DIV ARITH-DIV-ZERO  
-ARITH-MIN. All planned; none run.  
+**Requirements:** R-ARITH. **Test groups:** ARITH-DIV ARITH-DIV-ZERO  
+ARITH-MIN.  
 
 ## D-SHIFT — both  
 
@@ -91,7 +91,7 @@ with E_SHIFT_COUNT, using the normalized signed count.
 **Rationale / limits:** Zero-fill and valid range are documented; error  
 handling is chosen.  
 
-**Requirements:** R-ARITH. **Planned tests:** ARITH-SHIFT. All planned; none  
+**Requirements:** R-ARITH. **Test groups:** ARITH-SHIFT. All planned; none  
 run.  
 
 ## D-LITERAL — both  
@@ -108,7 +108,7 @@ host overflow.
 **Rationale / limits:** Accepts every word pattern without allowing silent  
 overflow.  
 
-**Requirements:** R-LEX R-ARITH. **Planned tests:** LEX-RANGE.  
+**Requirements:** R-LEX R-ARITH. **Test groups:** LEX-RANGE.  
 
 ## D-CHAR-WIDTH — both  
 
@@ -123,7 +123,7 @@ slots. ASCII character codes, EOT=4.
 two-character constants, not explicitly stated as an 8-bit field rule. J’s  
 nine bits are explicit.  
 
-**Requirements:** R-PROFILE R-CHAR. **Planned tests:** CHAR-WIDTH CHAR-PACK.  
+**Requirements:** R-PROFILE R-CHAR. **Test groups:** CHAR-WIDTH CHAR-PACK.  
 
 ## D-CHAR-LAYOUT — both  
 
@@ -140,7 +140,7 @@ literal occurrence has distinct writable static storage.
 from library examples; exact padding, literal uniqueness and writability are  
 chosen where not explicit.  
 
-**Requirements:** R-CHAR R-DATA. **Planned tests:** CHAR-PACK STRING-LAYOUT  
+**Requirements:** R-CHAR R-DATA. **Test groups:** CHAR-PACK STRING-LAYOUT  
 STRING-MUTABLE.  
 
 ## D-CHAR-ACCESS — both  
@@ -157,8 +157,8 @@ character. Thompson lchar also returns c as a chosen fallback.
 **Rationale / limits:** Corrects spec v3’s masked return, which conflicts with  
 J. Preserve full c even when its high bits are discarded from storage.  
 
-**Requirements:** R-CHAR R-RUNTIME. **Planned tests:** CHAR-ACCESS  
-LCHAR-RETURN. All planned; none run.  
+**Requirements:** R-CHAR R-RUNTIME. **Test groups:** CHAR-ACCESS  
+LCHAR-RETURN.  
 
 ## D-NAMES — thompson  
 
@@ -173,7 +173,7 @@ E_NAME_LENGTH; never truncate.
 **Rationale / limits:** Eight-character grammar is explicit; error code and  
 rejecting rather than truncating implement that grammar.  
 
-**Requirements:** R-PROFILE R-LEX. **Planned tests:** LEX-NAME-T.  
+**Requirements:** R-PROFILE R-LEX. **Test groups:** LEX-NAME-T.  
 
 ## D-J-NAMES — johnson  
 
@@ -189,7 +189,7 @@ truncation. Preserve case-sensitive full spelling.
 **Rationale / limits:** Length is a source-silent policy in the normative  
 source, supported by the tutorial, not promoted to a Johnson fact.  
 
-**Requirements:** R-PROFILE R-LEX. **Planned tests:** LEX-NAME-J.  
+**Requirements:** R-PROFILE R-LEX. **Test groups:** LEX-NAME-J.  
 
 ## D-EXTERNAL-NAMES — johnson  
 
@@ -206,7 +206,7 @@ members deterministically.
 **Rationale / limits:** The modern portable linker intentionally differs from  
 the GCOS loader.  
 
-**Requirements:** R-LEX R-RESOLVE. **Planned tests:** RESOLVE-COLLISION-WARN.  
+**Requirements:** R-LEX R-RESOLVE. **Test groups:** RESOLVE-COLLISION-WARN.  
 Resolver tests passed.  
 
 ## D-OCTAL — both  
@@ -222,7 +222,7 @@ invalid base-eight digits; K §5 explicitly excludes them.
 **Rationale / limits:** Johnson policy follows normal base-eight reading plus  
 tutorial support; do not infer the Thompson exception across profiles.  
 
-**Requirements:** R-LEX R-PROFILE. **Planned tests:** LEX-OCTAL.  
+**Requirements:** R-LEX R-PROFILE. **Test groups:** LEX-OCTAL.  
 
 ## D-KEYWORDS — both  
 
@@ -240,7 +240,7 @@ unsupported C constructions, not those names in legal B positions.
 grammar. Thus default: may be a named T label and break; an ordinary name  
 expression.  
 
-**Requirements:** R-PROFILE R-LEX R-GRAMMAR. **Planned tests:** LEX-KEYWORDS  
+**Requirements:** R-PROFILE R-LEX R-GRAMMAR. **Test groups:** LEX-KEYWORDS  
 PARSE-DIALECT PARSE-C-REJECT.  
 
 ## D-LEX-POLICY — both  
@@ -260,7 +260,7 @@ one diagnostic column.
 details and positions are portable lexer policies. Reserved ASCII controls  
 other than whitespace/backspace are illegal outside literals.  
 
-**Requirements:** R-LEX R-DIAGNOSTICS. **Planned tests:** LEX-ESCAPES  
+**Requirements:** R-LEX R-DIAGNOSTICS. **Test groups:** LEX-ESCAPES  
 LEX-MALFORMED LEX-POSITION LEX-ASCII.  
 
 ## D-ASSIGN-TOKENS — both  
@@ -279,7 +279,7 @@ HTML OCR; canonical grammar and §13.3 establish =!=. Greedy tokenization is
 chosen for historic lexer glitches; a+++++b becomes a ++ ++ + b then fails  
 parser/lvalue validation.  
 
-**Requirements:** R-PROFILE R-LEX R-EXPR. **Planned tests:** LEX-ASSIGN  
+**Requirements:** R-PROFILE R-LEX R-EXPR. **Test groups:** LEX-ASSIGN  
 LEX-GREEDY EXPR-ASSIGN.  
 
 ## D-EXT-DEFS — both  
@@ -297,8 +297,8 @@ callable code tokens.
 **Rationale / limits:** Implements documented initialization despite Thompson  
 §13.4’s loader limitation.  
 
-**Requirements:** R-DATA R-PROFILE. **Planned tests:** DATA-EXTERNAL  
-DATA-FORWARD DATA-FUNCTION-CELL. All planned; none run.  
+**Requirements:** R-DATA R-PROFILE. **Test groups:** DATA-EXTERNAL  
+DATA-FORWARD DATA-FUNCTION-CELL.  
 
 ## D-VECTORS — both  
 
@@ -315,8 +315,8 @@ an accessible element.
 **Rationale / limits:** Do not accidentally add object bounds checks. Missing  
 external-vector data and other undefined storage are handled by D-ZERO.  
 
-**Requirements:** R-DATA R-FRAME R-PROFILE. **Planned tests:** DATA-VECTOR-T  
-DATA-VECTOR-J FRAME-VECTOR. All planned; none run.  
+**Requirements:** R-DATA R-FRAME R-PROFILE. **Test groups:** DATA-VECTOR-T  
+DATA-VECTOR-J FRAME-VECTOR.  
 
 ## D-CONSTANT-POSITIONS — both  
 
@@ -337,8 +337,8 @@ grammar. J shares constant forms; allowing its strings in extent/case
 positions is an inferred/generalizing policy, not an explicit example.  
 D-STATIC makes string-address extents noncircular.  
 
-**Requirements:** R-GRAMMAR R-DATA R-CONTROL. **Planned tests:**  
-PARSE-CONSTANT-POSITIONS DATA-STRING-EXTENT. All planned; none run.  
+**Requirements:** R-GRAMMAR R-DATA R-CONTROL. **Test groups:**  
+PARSE-CONSTANT-POSITIONS DATA-STRING-EXTENT.  
 
 ## D-STATIC — both  
 
@@ -358,8 +358,8 @@ after addresses are known. Check total layout before allocating.
 extents/cases, including strings in function bodies. These numeric layout  
 choices are not historic-address compatibility.  
 
-**Requirements:** R-DATA R-ADDRESS. **Planned tests:** DATA-STATIC-ORDER  
-DATA-STRING-EXTENT. All planned; none run.  
+**Requirements:** R-DATA R-ADDRESS. **Test groups:** DATA-STATIC-ORDER  
+DATA-STRING-EXTENT.  
 
 ## D-SELF — thompson  
 
@@ -378,7 +378,7 @@ use. Other functions still require extrn.
 recursive example; not proof of a generally implicit-external Thompson rule.  
 Explicit self-label definitions conflict with the function binding.  
 
-**Requirements:** R-RESOLVE R-SCOPE. **Planned tests:** RESOLVE-SELF-T  
+**Requirements:** R-RESOLVE R-SCOPE. **Test groups:** RESOLVE-SELF-T  
 RESOLVE-EXTRN-T. Resolver tests passed.  
 
 ## D-IMPLICIT — johnson  
@@ -396,7 +396,7 @@ even when called.
 **Rationale / limits:** Token lookahead implements “immediately followed”  
 consistently; all remaining uncompleted internals are errors.  
 
-**Requirements:** R-RESOLVE R-SCOPE. **Planned tests:** RESOLVE-FIRST-USE-J.  
+**Requirements:** R-RESOLVE R-SCOPE. **Test groups:** RESOLVE-FIRST-USE-J.  
 Resolver tests passed.  
 
 ## D-SCOPE — both  
@@ -415,7 +415,7 @@ reclassify earlier unresolved uses.
 declaration-before-use and internal function locality. The combined precise  
 traversal policy is an inference/choice.  
 
-**Requirements:** R-SCOPE R-RESOLVE. **Planned tests:** SCOPE-ORDER  
+**Requirements:** R-SCOPE R-RESOLVE. **Test groups:** SCOPE-ORDER  
 SCOPE-NESTED SCOPE-FORWARD. Resolver tests passed. Frame and execution checks  
 follow.  
 
@@ -437,7 +437,7 @@ internals: E_UNDEFINED_INTERNAL.
 preserving ordinary implicit-external confirmation. Never reclassify earlier  
 internal use by a later extrn/auto.  
 
-**Requirements:** R-SCOPE R-RESOLVE. **Planned tests:** SCOPE-COLLISIONS  
+**Requirements:** R-SCOPE R-RESOLVE. **Test groups:** SCOPE-COLLISIONS  
 RESOLVE-UNDEFINED. Resolver tests passed.  
 
 ## D-LABEL-CELLS — both  
@@ -456,8 +456,8 @@ when executed.
 VM allocation and initialization timing are chosen. Cells shared across  
 recursive activations; label tokens select current activation only.  
 
-**Requirements:** R-ADDRESS R-DATA R-SCOPE. **Planned tests:** DATA-LABEL-CELL  
-GOTO-LABEL-MUTATION. All planned; none run.  
+**Requirements:** R-ADDRESS R-DATA R-SCOPE. **Test groups:** DATA-LABEL-CELL  
+GOTO-LABEL-MUTATION.  
 
 ## D-BUILTINS — both  
 
@@ -474,7 +474,7 @@ otherwise. Builtins are not keywords.
 **Rationale / limits:** Allows B definitions of printf/char to replace  
 portable implementations; excluded libraries are not silently supplied.  
 
-**Requirements:** R-RESOLVE R-RUNTIME R-API. **Planned tests:**  
+**Requirements:** R-RESOLVE R-RUNTIME R-API. **Test groups:**  
 RESOLVE-BUILTIN ENTRY-POINT. Resolver tests passed. Runtime entry and  
 overrides follow.  
 
@@ -493,8 +493,8 @@ decoded checked address. No object/provenance checks.
 **Rationale / limits:** Retains J decoding but substitutes bounded VM memory  
 for machine memory; high-bit &* identity is intentionally canonicalized.  
 
-**Requirements:** R-ADDRESS. **Planned tests:** ADDRESS-DECODE ADDRESS-INVALID  
-ADDRESS-IDENTITY. All planned; none run.  
+**Requirements:** R-ADDRESS. **Test groups:** ADDRESS-DECODE ADDRESS-INVALID  
+ADDRESS-IDENTITY.  
 
 ## D-CODE-TOKENS — both  
 
@@ -511,8 +511,8 @@ provenance.
 **Rationale / limits:** Separates numeric code values from valid data space;  
 native code bits and assembly interoperability are excluded.  
 
-**Requirements:** R-ADDRESS R-VM. **Planned tests:** CODE-TOKENS CALL-TARGET  
-GOTO-TARGET. All planned; none run.  
+**Requirements:** R-ADDRESS R-VM. **Test groups:** CODE-TOKENS CALL-TARGET  
+GOTO-TARGET.  
 
 ## D-GOTO-ACTIVATION — both  
 
@@ -529,8 +529,8 @@ Passing/storing a label token does not preserve an activation.
 **Rationale / limits:** Safe deterministic treatment of historic invalid  
 transfers; ordinary goto across compound boundaries remains legal.  
 
-**Requirements:** R-ADDRESS R-CONTROL. **Planned tests:** GOTO-RECURSION  
-GOTO-COMPOUND. All planned; none run.  
+**Requirements:** R-ADDRESS R-CONTROL. **Test groups:** GOTO-RECURSION  
+GOTO-COMPOUND.  
 
 ## D-FRAME — both  
 
@@ -549,8 +549,8 @@ addresses. VM metadata is host-side.
 documented; exact layout, stack direction and missing-argument zero-fill are  
 VM policies. &a1+1 accesses argument 2, not host metadata.  
 
-**Requirements:** R-FRAME R-DATA. **Planned tests:** FRAME-ARGS FRAME-LAYOUT  
-FRAME-COLLISION. All planned; none run.  
+**Requirements:** R-FRAME R-DATA. **Test groups:** FRAME-ARGS FRAME-LAYOUT  
+FRAME-COLLISION.  
 
 ## D-ZERO — both  
 
@@ -568,8 +568,8 @@ guarantees.
 **Rationale / limits:** Determinism rather than emulation of stale memory.  
 Textual visibility remains separate from allocation timing.  
 
-**Requirements:** R-FRAME R-DATA R-RUNTIME. **Planned tests:** DATA-ZERO  
-FRAME-GOTO-INIT RUN-RESET. All planned; none run.  
+**Requirements:** R-FRAME R-DATA R-RUNTIME. **Test groups:** DATA-ZERO  
+FRAME-GOTO-INIT RUN-RESET.  
 
 ## D-EVAL — both  
 
@@ -588,8 +588,8 @@ remain lvalues.
 destination semantics do not expand compound assignment into duplicated  
 textual lvalues.  
 
-**Requirements:** R-EVAL R-EXPR. **Planned tests:** EVAL-ORDER  
-EVAL-DESTINATION EVAL-ALIAS EXPR-LVALUE. All planned; none run.  
+**Requirements:** R-EVAL R-EXPR. **Test groups:** EVAL-ORDER  
+EVAL-DESTINATION EVAL-ALIAS EXPR-LVALUE.  
 
 ## D-TRUTH-SCOPE — johnson  
 
@@ -607,8 +607,8 @@ In VALUE, ! operand VALUE and ?: only condition TRUTH.
 selected ?: arms is explicitly a approved policy interpretation. | and ^ stay  
 bitwise.  
 
-**Requirements:** R-TRUTH. **Planned tests:** TRUTH-ROOT TRUTH-PROPAGATION  
-TRUTH-BOUNDARIES. All planned; none run.  
+**Requirements:** R-TRUTH. **Test groups:** TRUTH-ROOT TRUTH-PROPAGATION  
+TRUTH-BOUNDARIES.  
 
 ## D-TRUTH-SHORT — johnson  
 
@@ -623,7 +623,7 @@ VALUE both are evaluated bitwise. | and ^ always evaluate both VALUE operands.
 **Rationale / limits:** Makes optimized logical-AND interpretation concrete  
 without claiming a historically guaranteed side-effect order.  
 
-**Requirements:** R-TRUTH R-EVAL. **Planned tests:** TRUTH-SIDE-EFFECTS. All  
+**Requirements:** R-TRUTH R-EVAL. **Test groups:** TRUTH-SIDE-EFFECTS. All  
 planned; none run.  
 
 ## D-TRUTH-T — thompson  
@@ -638,8 +638,7 @@ its ordinary value operand.
 
 **Rationale / limits:** No transfer of the J nasties rule to T.  
 
-**Requirements:** R-TRUTH. **Planned tests:** TRUTH-THOMPSON. All planned;  
-none run.  
+**Requirements:** R-TRUTH. **Test groups:** TRUTH-THOMPSON.  
 
 ## D-GRAMMAR — both  
 
@@ -664,8 +663,8 @@ where declaration placement is not formally enumerated. Tutorial’s “all
 declarations before executable” restriction is not promoted over J’s broader  
 function-scope rule.  
 
-**Requirements:** R-GRAMMAR R-EXPR. **Planned tests:** PARSE-GRAMMAR  
-PARSE-DECLARATION PARSE-PRECEDENCE. All planned; none run.  
+**Requirements:** R-GRAMMAR R-EXPR. **Test groups:** PARSE-GRAMMAR  
+PARSE-DECLARATION PARSE-PRECEDENCE.  
 
 ## D-RETURN — both  
 
@@ -681,8 +680,8 @@ return zero. Returning main ends normally.
 because returned value is not specified; J documents implicit return at  
 closing brace.  
 
-**Requirements:** R-CONTROL R-GRAMMAR. **Planned tests:** RETURN-FORMS  
-RETURN-ZERO. All planned; none run.  
+**Requirements:** R-CONTROL R-GRAMMAR. **Test groups:** RETURN-FORMS  
+RETURN-ZERO.  
 
 ## D-BREAK — johnson  
 
@@ -699,8 +698,8 @@ silently use C loop targeting.
 **Rationale / limits:** Literal reading of repeated prose retained; record  
 example inconsistency rather than treating it as proof of the C rule.  
 
-**Requirements:** R-CONTROL R-PROFILE. **Planned tests:** BREAK-COMPOUND  
-BREAK-BARE BREAK-NESTED. All planned; none run.  
+**Requirements:** R-CONTROL R-PROFILE. **Test groups:** BREAK-COMPOUND  
+BREAK-BARE BREAK-NESTED.  
 
 ## D-CASES — both  
 
@@ -718,8 +717,8 @@ E_CASE/E_DEFAULT. T default named labels do not select defaults.
 choosing an undefined comparison order. String case constants compare their  
 relocated numeric word addresses.  
 
-**Requirements:** R-CONTROL R-GRAMMAR. **Planned tests:** SWITCH-DISPATCH  
-SWITCH-NESTED SWITCH-INVALID. All planned; none run.  
+**Requirements:** R-CONTROL R-GRAMMAR. **Test groups:** SWITCH-DISPATCH  
+SWITCH-NESTED SWITCH-INVALID.  
 
 ## D-PUTCHAR-T — thompson  
 
@@ -736,8 +735,8 @@ suppression and return are source-silent choices.
 padding and EOF from becoming unwanted bytes. Do not describe the complete  
 contract as documented Thompson behavior.  
 
-**Requirements:** R-RUNTIME R-CHAR. **Planned tests:** PUTCHAR-T  
-PUTCHAR-SUPPRESS PUTCHAR-RETURN COPY-EOF. All planned; none run.  
+**Requirements:** R-RUNTIME R-CHAR. **Test groups:** PUTCHAR-T  
+PUTCHAR-SUPPRESS PUTCHAR-RETURN COPY-EOF.  
 
 ## D-PUTCHAR-J — johnson  
 
@@ -751,8 +750,8 @@ return original normalized argument.
 **Rationale / limits:** Directly documented, unlike T. Host handling of >255  
 is D-HOST-IO.  
 
-**Requirements:** R-RUNTIME R-CHAR. **Planned tests:** PUTCHAR-J  
-PUTCHAR-SUPPRESS PUTCHAR-RETURN COPY-EOF. All planned; none run.  
+**Requirements:** R-RUNTIME R-CHAR. **Test groups:** PUTCHAR-J  
+PUTCHAR-SUPPRESS PUTCHAR-RETURN COPY-EOF.  
 
 ## D-HOST-IO — both  
 
@@ -772,8 +771,8 @@ or unit selection.
 (n>0,EOF) bytes are delivered before EOF; repeated no-progress reads must  
 consume work and remain cancellable.  
 
-**Requirements:** R-CHAR R-RUNTIME R-API. **Planned tests:** IO-BYTES IO-EOF  
-IO-ERROR IO-NINE-BIT. All planned; none run.  
+**Requirements:** R-CHAR R-RUNTIME R-API. **Test groups:** IO-BYTES IO-EOF  
+IO-ERROR IO-NINE-BIT.  
 
 ## D-PRINTF — both  
 
@@ -793,8 +792,8 @@ supplied args ignored within arity cap. Return zero.
 formatting fallback policy; minimum signed word prints without signed-negation  
 overflow.  
 
-**Requirements:** R-RUNTIME. **Planned tests:** PRINTF-CONVERSIONS  
-PRINTF-OCTAL PRINTF-FALLBACK PRINTF-MIN. All planned; none run.  
+**Requirements:** R-RUNTIME. **Test groups:** PRINTF-CONVERSIONS  
+PRINTF-OCTAL PRINTF-FALLBACK PRINTF-MIN.  
 
 ## D-ARITY — both  
 
@@ -813,8 +812,8 @@ returns c, printf and rlsevec zero; exit terminates VM, no os.Exit.
 ignore J’s documented ten-data-argument bound. T §9.3’s sample has nine named  
 data parameters but §8 signature is open ended.  
 
-**Requirements:** R-RUNTIME R-API. **Planned tests:** RUNTIME-ARITY  
-RUNTIME-RESULTS EXIT-VM. All planned; none run.  
+**Requirements:** R-RUNTIME R-API. **Test groups:** RUNTIME-ARITY  
+RUNTIME-RESULTS EXIT-VM.  
 
 ## D-HEAP — johnson  
 
@@ -832,8 +831,8 @@ live provenance on ordinary word accesses.
 **Rationale / limits:** Count is documented; allocation algorithm, zeroing and  
 safe errors replace historical undefined behavior.  
 
-**Requirements:** R-RUNTIME R-FRAME R-LIMITS. **Planned tests:** HEAP-SIZE  
-HEAP-REUSE HEAP-FREE HEAP-COLLISION. All planned; none run.  
+**Requirements:** R-RUNTIME R-FRAME R-LIMITS. **Test groups:** HEAP-SIZE  
+HEAP-REUSE HEAP-FREE HEAP-COLLISION.  
 
 ## D-EXCLUSIONS — both  
 
@@ -851,8 +850,8 @@ historical-mode switch, C syntax, floating point or byte addressing.
 **Rationale / limits:** The runtime is a selected subset, not a historically  
 complete library. Full lists appear below.  
 
-**Requirements:** R-PROFILE R-RUNTIME R-DOCS. **Planned tests:**  
-RESOLVE-EXCLUDED PARSE-C-REJECT. All planned; none run.  
+**Requirements:** R-PROFILE R-RUNTIME R-DOCS. **Test groups:**  
+RESOLVE-EXCLUDED PARSE-C-REJECT.  
 
 ## D-VM — both  
 
@@ -868,8 +867,8 @@ panic recovery to convert implementation defects into B errors.
 **Rationale / limits:** Pedagogical Go implementation; J native compiler  
 environment is deliberately replaced.  
 
-**Requirements:** R-VM R-DOCS. **Planned tests:** VM-EXEC VM-LVALUE  
-VM-NO-PANIC. All planned; none run.  
+**Requirements:** R-VM R-DOCS. **Test groups:** VM-EXEC VM-LVALUE  
+VM-NO-PANIC.  
 
 ## D-LIMITS — both  
 
@@ -897,7 +896,7 @@ additive.
 The ceiling applies to recursive descent and the expression trees built by  
 iterative binary and postfix parsing.  
 
-**Requirements:** R-LIMITS. **Planned tests:** LIMIT-WORK LIMIT-DEPTH  
+**Requirements:** R-LIMITS. **Test groups:** LIMIT-WORK LIMIT-DEPTH  
 LIMIT-OUTPUT LIMIT-MEMORY LIMIT-PARSER LIMIT-HIDDEN.  
 
 ## D-CANCEL — both  
@@ -915,7 +914,7 @@ every run.
 **Rationale / limits:** Work owned by core is bounded; do not promise to  
 interrupt a blocked caller-supplied native stream.  
 
-**Requirements:** R-LIMITS R-API R-WEB. **Planned tests:** CANCEL-COMPILE  
+**Requirements:** R-LIMITS R-API R-WEB. **Test groups:** CANCEL-COMPILE  
 CANCEL-RUNTIME WEB-CANCEL RUN-RESET.  
 
 ## D-DIAGNOSTICS — both  
@@ -935,7 +934,7 @@ promised recovery count.
 with useful portable records; resource contention tests avoid assuming a  
 stronger global error priority.  
 
-**Requirements:** R-DIAGNOSTICS R-LIMITS. **Planned tests:** DIAG-CODES  
+**Requirements:** R-DIAGNOSTICS R-LIMITS. **Test groups:** DIAG-CODES  
 DIAG-POSITION DIAG-PARTIAL.  
 
 ## D-CLI — both  
@@ -944,15 +943,16 @@ DIAG-POSITION DIAG-PARTIAL.
 
 **Evidence:** Project scope; spec §1.  
 
-**Approved behavior:** tokens/ast/dis/run, --profile before filename, default  
-T. run supports positive max-steps/memory/depth/output; reject unknown  
+**Approved behavior:** `blang` provides tokens/ast/dis/run, with --profile  
+before the filename and Thompson as the default. Run accepts positive  
+max-steps/memory/depth/output limits and rejects unknown  
 flags/profiles/missing files. Source file distinct from stdin runtime input.  
 stdout requested representation/program output only; stderr diagnostics.  
 Status0 normal/exit,1 compile/runtime/I/O,2 usage.  
 
 **Rationale / limits:** Explicit user-facing contract before implementation.  
 
-**Requirements:** R-CLI. **Planned tests:** CLI-PROFILE CLI-USAGE CLI-STREAMS  
+**Requirements:** R-CLI. **Test groups:** CLI-PROFILE CLI-USAGE CLI-STREAMS  
 CLI-EXIT.  
 
 ## D-API — both  
@@ -965,12 +965,12 @@ CLI-EXIT.
 separation, io.Reader/io.Writer and context, structured  
 diagnostics/warnings/statistics. No process/browser API in core; js/wasm entry  
 isolated for native builds. Exact exported Go types settled in batch2 with  
-docs.  
+docs. The [README](README.md#go-api) lists the implemented signatures.  
 
 **Rationale / limits:** Implementation naming can remain flexible without  
 leaving behavior unspecified.  
 
-**Requirements:** R-API R-VM. **Planned tests:** API-ISOLATION API-RESULT  
+**Requirements:** R-API R-VM. **Test groups:** API-ISOLATION API-RESULT  
 API-OPTIONS BUILD-NATIVE.  
 
 ## D-WEB — both  
@@ -983,13 +983,15 @@ API-OPTIONS BUILD-NATIVE.
 serializable result incl partial output. ASCII source; UTF-8 input bytes and  
 UTF-8 output decode with replacement. Worker only; one run at time, clear  
 stale results, report startup failures, recreate after Cancel. Standard-Go  
-js/wasm and matching wasm_exec.js required; HTTP serve. TinyGo optional.  
+js/wasm and matching wasm_exec.js required; HTTP serve. The demo accepts lower  
+limits using the core defaults as caps. TinyGo is optional.  
 
 **Rationale / limits:** Parity uses shared ASCII fixtures, with browser text  
 encoding tested separately.  
 
-**Requirements:** R-WEB R-CHAR. **Planned tests:** WEB-RUN WEB-UTF8 WEB-WORKER  
-WEB-CANCEL WEB-PARITY BUILD-WASM. All planned; none run.  
+**Requirements:** R-WEB R-CHAR. **Verified tests:** WEB-RUN WEB-UTF8 WEB-WORKER  
+WEB-CANCEL WEB-PARITY BUILD-WASM. Standard Go built successfully, and Chromium  
+passed the local HTTP checks. [Verification](batches.md#batch-8--webassembly-and-demo-page)  
 
 ## D-TESTS — both  
 
@@ -1001,14 +1003,13 @@ WEB-CANCEL WEB-PARITY BUILD-WASM. All planned; none run.
 plus optional position, .options.json limits, partial-output oracles and  
 explicit compile-only metadata. Unit tests beside packages; B fixtures in  
 profile dirs, browser tests web/. Separate conformance from policy checks;  
-every example has planned status now and actual status only once a test  
-exists.  
+each example has a checked fixture or an explicit exclusion.  
 
-**Rationale / limits:** No executable tests exist at batch1. Later green tests  
-do not alone prove historical completeness.  
+**Rationale / limits:** Test results verify behavior against their named  
+oracles. Historical evidence and implementation policy retain separate labels.  
 
-**Requirements:** R-TESTS R-DOCS. **Planned tests:** DOC-TRACE FIXTURE-RUNNER  
-EXAMPLE-COVERAGE. All planned; none run.  
+**Requirements:** R-TESTS R-DOCS. **Test groups:** DOC-TRACE FIXTURE-RUNNER  
+EXAMPLE-COVERAGE.  
 
 ## Original verification-marker ledger  
 
@@ -1017,7 +1018,7 @@ below; repeated mentions share a V-ID. Generic instructions mentioning the
 marker are not unresolved questions. The synchronized spec uses decision IDs  
 at the former question sites.  
 
-| ID | Original location / question | Records | Proposed resolution |
+| ID | Original location / question | Records | Approved resolution |  
 |---|---|---|---|
 | V01 | §2 character width | D-CHAR-WIDTH | T8 inferred; J9 documented |
 | V02 | §2 Thompson name length/error | D-NAMES | 8 grammar; reject rather than truncate |

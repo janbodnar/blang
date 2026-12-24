@@ -1,8 +1,8 @@
-# Conformance and resolved grammar — batch 1  
+# Conformance and resolved grammar  
 
-**Status: approved by Jan on 2026-12-24.** This is an evidence-tagged  
-specification for future implementation. All test IDs are planned, with no  
-passing implementation implied.  
+**Status: approved by Jan on 2026-12-24 and reviewed in Batch 9.** The  
+matrix records the authority for each profile rule. The  
+[requirement map](docs/requirements.md) records execution results and limits.  
 
 Source keys:  
 [T: Thompson](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/kbman.html),  
@@ -258,6 +258,6 @@ as historical feature-matrix facts.
 All original verification questions have approved answers; every  
 implementation default is assigned to a decision record. Historical  
 uncertainty remains explicitly labeled. Approval date: **2026-12-24**. Jan  
-explicitly replied “approved” in chat. Batch 1 Finished is Yes; batch 2 has  
-not started. Approval accepts the recorded policies without turning uncertain  
-historical interpretations into documented facts.  
+explicitly replied “approved” in chat before compiler implementation began.  
+Evidence labels retain the distinction between historical interpretations and  
+approved implementation policy.  

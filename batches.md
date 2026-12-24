@@ -1,7 +1,9 @@
 # B compiler: work batches for DeepSeek (spec v3)  
 
 This plan implements **`blang-spec.md` (v3)**. Keep the two documents  
-synchronized. Their batch numbers are identical.  
+synchronized. Their batch numbers are identical. The older verification  
+transcripts use the original CLI path. Batch 9 records the rename and the  
+commands for the current tree.  
 
 How to use this file:  
 
@@ -26,8 +28,8 @@ How to use this file:
 | 5 | Word memory, addresses and data layout | Yes | | Yes |  
 | 6 | Compiler and VM | Yes | ★ | Yes |  
 | 7 | Runtime library and full test suites | Yes | | Yes |  
-| 8 | WebAssembly and demo page | Yes | | No |
-| 9 | Documentation and final review | Mostly docs | ★ | No |
+| 8 | WebAssembly and demo page | Yes | | Yes |  
+| 9 | Documentation and final review | Mostly docs | ★ | Yes |  
 
 ---
 
@@ -525,6 +527,46 @@ stops a run and a later run works; repeated runs do not leak state; infinite
 execution leaves the UI responsive. Compare CLI/core and browser results for  
 shared ASCII fixtures. TinyGo failure alone is not a blocker.  
 
+**Batch 8 report**  
+
+Added `wasm/main.go`, `build-wasm.sh` and the worker and playground under  
+`web/`, with browser checks in `web/tests/browser.cjs`. Updated the project  
+status, the compatibility record, and the requirement and test mapping. The  
+adapter accepts optional `maxSteps`, `maxMemory`, `maxDepth`, and `maxOutput`  
+integers up to the corresponding core defaults. Worker cancellation discards  
+the in-flight result. Completed core errors include any partial output. No  
+new compatibility decision IDs were needed.  
+
+Go 1.27.0 built a 4,890,423-byte wasm file and copied the matching 16,992-byte  
+support script. The native tests and CLI build passed, and Go vet passed for  
+the WebAssembly entry. Chromium 160.0.8195.19 served the playground over local  
+HTTP and passed all five WEB test groups, including four CLI comparisons.  
+The browser test cancels a large-source request after dispatch. The exact  
+compiler checkpoint is covered separately by native tests. TinyGo is absent  
+from this workspace, so the optional attempt reported a skip.  
+
+```sh  
+GOCACHE=/tmp/blang-go-cache ./build-wasm.sh --tinygo  
+cmp /usr/local/go/lib/wasm/wasm_exec.js web/wasm_exec.js  
+GOCACHE=/tmp/blang-go-cache go test -count=1 ./...  
+GOCACHE=/tmp/blang-go-cache go build -o /tmp/blang-go-cache/b ./cmd/b  
+GOCACHE=/tmp/blang-go-cache GOOS=js GOARCH=wasm go vet ./wasm  
+browser_dir="$HOME/.cache/ms-playwright/chromium_headless_shell-1259"  
+export BLANG_CHROMIUM="$browser_dir/chrome-headless-shell-linux64/chrome-headless-shell"  
+export NODE_PATH="$(npm root -g)/@playwright/cli/node_modules"  
+node web/tests/browser.cjs /tmp/blang-go-cache/b  
+python3 docs/check_batch1.py  
+```  
+
+The browser test uses the installed Playwright Node package and launches  
+its Chromium by default. Set `BLANG_CHROMIUM` to use an existing compatible  
+Chromium executable. The test starts its own loopback HTTP server.  
+
+**Estimated total project work completed is 96%.** Batches 1–7 accounted for  
+about 90%, and the WebAssembly build, browser demo and verification add about  
+six percentage points. Batch 9 contains the final documentation, conformance  
+review and clean-checkout verification.  
+
 ---
 
 ## Batch 9 — Documentation and final review ★  
@@ -551,3 +593,66 @@ mapped to actual tests or an explicit gap; every original verification
 question, chosen policy, deviation and excluded example is accounted for.  
 Report remaining gaps plainly rather than claiming conformance from a green  
 test suite alone.  
+
+### Batch 9 report  
+
+The CLI now builds as `blang` from `cmd/blang`. Its usage output and the  
+browser test instructions use the same name. The final review also fixed  
+the Go API and WebAssembly result statistics for a VM initialization error  
+after work had already been charged. A native regression test exercises  
+that boundary in both profiles.  
+
+Verified a fresh local checkout of the candidate source with Go 1.27.0 on  
+Linux amd64. Native tests, vet and the README CLI examples passed. The  
+native CLI reported status 2  
+and `usage: blang` for missing arguments. The Windows amd64 cross-build  
+produced a PE executable. Standard Go produced 4,890,379 bytes of wasm and a  
+matching 16,992-byte support script. The optional TinyGo attempt reported  
+that TinyGo was absent. Go 1.23.4 also passed the native suite.  
+
+```sh  
+go test -count=1 ./...  
+go vet ./...  
+go build ./cmd/blang  
+GOOS=windows GOARCH=amd64 go build -o blang.exe ./cmd/blang  
+./build-wasm.sh --tinygo  
+cmp "$(go env GOROOT)/lib/wasm/wasm_exec.js" web/wasm_exec.js  
+GOOS=js GOARCH=wasm go vet ./wasm  
+GOTOOLCHAIN=go1.23.4 go test -count=1 ./...  
+python3 docs/check_batch1.py  
+```  
+
+The `cmp` command uses the Go 1.27 support script location. On distributions  
+using `misc/wasm`, use that directory in the command. The source checks  
+validated 25 requirements, 53 decisions, 30 profile rows, 14 verification  
+topics, 138 test groups, and 185 original example dispositions. The verified  
+fixtures cover 92 runnable or adapted entries in 96 native test cases.  
+With the recorded Batch 3 HTML copies, the parser check also passed all 96  
+cases independently of the checked-in fixtures. The source argument names  
+below refer to locally supplied copies.  
+
+```sh  
+python3 docs/check_batch3_examples.py ./blang kbman.html bref.html btut.html  
+```  
+
+With Node.js 22.19.0 and local Chromium 160.0.8195.19, the browser suite  
+passed all five WEB groups, including four CLI comparisons. The documented  
+Python HTTP server also served the playground and ran the Johnson hello  
+example. The browser test requires Playwright's Node package on the module  
+path and uses its Chromium by default. `BLANG_CHROMIUM` can select an existing  
+Chromium executable.  
+
+```sh  
+node web/tests/browser.cjs "$PWD/blang"  
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web  
+```  
+
+The [final requirement review](docs/requirements.md#final-review-gaps-and-exclusions)  
+records platform and source-verification gaps and gives the scope of the  
+historical departures. The [example inventory](testdata/examples.md)  
+lists each excluded block and the reason for its exclusion.  
+
+**Estimated total project work completed is 100%.** Batches 1–8 accounted  
+for about 96% of the scoped effort. The final implementation check, rename,  
+documentation reconciliation and fresh-checkout verification account for the  
+remaining 4%. The estimate applies to the nine-batch scope.  

@@ -43,8 +43,12 @@ mapped=set(re.findall(r'^\| (R-[A-Z]+) \|',mapping,re.M))
 assert len(reqs)==25 and reqs==mapped,(reqs,mapped)
 catalog=set(re.findall(r'^\| ([A-Z]+(?:-[A-Z0-9]+)+) \| (?:both|thompson|johnson) \|',mapping,re.M))
 assert len(catalog)==138,len(catalog)
-for testline in re.findall(r'\*\*Planned tests:\*\* ([^.]+)\.',compat):
+for testline in re.findall(r'\*\*(?:Test groups|Verified tests):\*\*\s+([^.]+)\.',compat):
     assert set(testline.split())<=catalog,testline
+for row in mapping.splitlines():
+    if re.match(r'^\| R-[A-Z]+ \| \d',row):
+        test_ids=re.split(r'(?<!\\)\|',row)[5].split()
+        assert set(test_ids)<=catalog,test_ids
 for row in conformance.splitlines():
     if re.match(r'^\| C\d\d \|',row):
         tests=re.split(r'(?<!\\)\|',row)[-2].strip().split()
@@ -56,9 +60,19 @@ assert len(manifest['rows'])==185
 for key,count in manifest['counts'].items():
     ids=[r['id'] for r in manifest['rows'] if r['id'].startswith('EX-'+key+'-')]
     assert ids==[f'EX-{key}-{i:03}' for i in range(1,count+1)],ids
+inventory={}
+for line in docs['testdata/examples.md'].splitlines():
+    if line.startswith('| EX-'):
+        fields=re.split(r'(?<!\\)\|',line)
+        inventory[fields[1].strip()]=[field.strip() for field in fields[2:-1]]
 for row in manifest['rows']:
-    assert row['id'] in docs['testdata/examples.md'],row
-    if row['status'].startswith('planned'):assert row['test']=='TEST-'+row['id'],row
+    entry=inventory[row['id']]
+    if row['status'].startswith('planned'):
+        assert row['test']=='TEST-'+row['id'],row
+        assert entry[2]==row['status'].removeprefix('planned '),row
+        assert entry[-1]==row['test'],row
+    else:
+        assert entry[2].startswith('excluded') and entry[3],row
 
 batch=docs['batches.md']
 statuses = re.findall(r'^\| ([1-9]) \|.*\| (Yes|No) \| *$', batch, re.M)
@@ -67,7 +81,24 @@ finished = sum(status == 'Yes' for _, status in statuses)
 assert 1 <= finished <= 9
 assert [status for _, status in statuses] == ['Yes'] * finished + ['No'] * (9 - finished), statuses
 if finished >= 2:
-    assert all((root / p).is_file() for p in ['go.mod', 'b/lexer.go', 'b/lexer_test.go', 'cmd/b/main.go'])
+    assert all((root / p).is_file() for p in ['go.mod', 'b/lexer.go', 'b/lexer_test.go', 'cmd/blang/main.go'])
+if finished >= 7:
+    covered={row['id'] for row in manifest['rows'] if row['status'].startswith('planned')}
+    covered.update({'EX-J-043A', 'EX-J-046A'})
+    verified=set()
+    fixture_count=0
+    for profile, groups in [('thompson', 'T'), ('johnson', 'JK')]:
+        for fixture in (root/'testdata'/profile).glob('EX-*.b'):
+            match=re.fullmatch(r'EX-([TJK])-\d{3}[A-Z]?(?:-.*)?', fixture.stem)
+            assert match and match[1] in groups,fixture
+            example=re.match(r'EX-[TJK]-\d{3}[A-Z]?',fixture.stem)[0]
+            assert example in inventory,fixture
+            assert any(fixture.with_suffix(suffix).is_file() for suffix in ('.expected','.error.json')),fixture
+            verified.add(example)
+            fixture_count+=1
+    assert verified==covered,(covered-verified,verified-covered)
+    assert fixture_count==96,fixture_count
+    print(f'PASS: {len(verified)} runnable or adapted entries map to {fixture_count} native fixtures with oracles.')
 assert 'Approval date: **2026-12-24**' in conformance
 assert 'Approval date: **2026-12-24**' in compat
 assert 'Jan explicitly approved' in docs['blang-spec.md']

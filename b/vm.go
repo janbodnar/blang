@@ -48,7 +48,11 @@ func Run(program *Executable, input io.Reader, output io.Writer, options Options
 	}
 	memory, err := newMemory(program.layout, options)
 	if err != nil {
-		return Result{}, err
+		var result Result
+		if memory != nil {
+			result.Statistics.WorkUnits = memory.work.spent
+		}
+		return result, err
 	}
 	if output == nil {
 		output = io.Discard

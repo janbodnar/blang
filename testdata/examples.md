@@ -28,7 +28,7 @@ the suffix listed in the row. The TEST-EX IDs identify those fixture groups.
 
 ## T — thompson (36 displayed blocks)  
 
-| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Planned test ID |
+| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Test ID |  
 |---|---|---|---|---|---|
 | EX-T-001 | Syntax | Syntax, reference, output or toolchain display | excluded (non-program) | Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded. | — |
 | EX-T-002 | Canonical Syntax | Syntax, reference, output or toolchain display | excluded (non-program) | Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded. | — |
@@ -69,7 +69,7 @@ the suffix listed in the row. The TEST-EX IDs identify those fixture groups.
 
 ## J — johnson (62 displayed blocks)  
 
-| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Planned test ID |
+| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Test ID |  
 |---|---|---|---|---|---|
 | EX-J-001 | 2.0 Syntax | Syntax, reference, output or toolchain display | excluded (non-program) | Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded. | — |
 | EX-J-002 | 2.2 Comments and Character Sets | Syntax, reference, output or toolchain display | excluded (non-program) | Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded. | — |
@@ -136,7 +136,7 @@ the suffix listed in the row. The TEST-EX IDs identify those fixture groups.
 
 ## K — johnson (87 displayed blocks)  
 
-| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Planned test ID |
+| Example ID | Source section | Description | Status | Dependencies / adaptations / oracle | Test ID |  
 |---|---|---|---|---|---|
 | EX-K-001 | 2. General Layout of Programs | Three-function program skeleton | adapted | Replace placeholder statements with finite bodies and observe execution of main. | TEST-EX-K-001 |  
 | EX-K-002 | 3. Compiling and Running B Programs | Syntax, reference, output or toolchain display | excluded (non-program) | Not an executable B example: grammar/metanotation, signature/template, escape/operator/diagnostic table, displayed output, or historical host/assembly command. Language rule is covered by requirement tests; toolchain/interoperability is excluded. | — |
@@ -228,19 +228,19 @@ the suffix listed in the row. The TEST-EX IDs identify those fixture groups.
 
 ## Explicit subset adaptations (additional to unchanged exclusions)  
 
-| ID | Source / profile | Status | Adaptation and planned oracle | Planned test |
+| ID | Source / profile | Status | Adaptation and oracle | Test and fixture |  
 |---|---|---|---|---|
-| EX-J-043A | J §9.1, johnson | adapted | Extract only the final standard-input/output EOF-copy loop into main; no file/command-line setup. Input abc -> output abc, sentinel suppressed. Does not test historical file copying. | TEST-EX-J-043A; testdata/johnson/manual-j-043a.b |  
-| EX-J-046A | J §9.4, johnson | adapted | Preserve message vector and repaired printf call; remove saving/setting/restoring wr.unit, add main calling errno0..5. Tests table/string formatting, not unit routing. | TEST-EX-J-046A; testdata/johnson/manual-j-046a.b |  
+| EX-J-043A | J §9.1, johnson | adapted | Extract only the final standard-input/output EOF-copy loop into main; no file/command-line setup. Input abc -> output abc, sentinel suppressed. Does not test historical file copying. | TEST-EX-J-043A; testdata/johnson/EX-J-043A.b |  
+| EX-J-046A | J §9.4, johnson | adapted | Preserve message vector and repaired printf call; remove saving/setting/restoring wr.unit, add main calling errno0..5. Tests table/string formatting, not unit routing. | TEST-EX-J-046A; testdata/johnson/EX-J-046A.b |  
 
 ## Inline illustrations and completeness boundary  
 
 The PRE-block manifest above covers every displayed complete/partial program.  
-Inline code not in PRE blocks is also accounted for by these grouped planned  
+Inline code not in PRE blocks is also accounted for by these grouped  
 rule tests; snippets containing metavariables are not standalone program  
 sources:  
 
-| Source spans | Inline illustration families | Planned rule tests |
+| Source spans | Inline illustration families | Rule test groups |  
 |---|---|---|
 | T §3–4.2 | lvalue/rvalue identities, alternate subscript order, nested/expression callees, unary and postfix results | EXPR-LVALUE PARSE-PRECEDENCE ADDRESS-IDENTITY EVAL-DESTINATION |
 | T §4.3–4.11 | arithmetic, shifts, chained conditional/assignments and compound operators | ARITH-DIV ARITH-SHIFT EXPR-ASSIGN PARSE-PRECEDENCE |
@@ -273,6 +273,9 @@ cases and the Johnson label typo. The fixture suite runs with `go test ./...`
 and uses the checked-in source and named oracles.  
 
 Of the 185 original displayed blocks, 90 have runnable or adapted entries,  
-and 95 are excluded. EX-J-043A and EX-J-046A test supported portions of two  
+and 95 are excluded (77 non-program blocks and 18 out-of-scope examples). EX-J-043A and EX-J-046A test supported portions of two  
 excluded host-dependent blocks. The latter entries retain separate IDs so  
 their passing tests make no claim about historical file or unit support.  
+
+The [final requirement review](../docs/requirements.md#final-review-gaps-and-exclusions)  
+records verification of the fixture mapping and summarizes the exclusions.  

@@ -1,8 +1,7 @@
 # Requirement and test traceability  
 
-**Implementation status through Batch 7.** Both profiles run through the  
-compiler and VM with the full scoped runtime. Native CLI tests and the two  
-profile fixture suites pass.  
+**Implementation through Batch 9.** Both profiles run on the native CLI  
+and in the WebAssembly playground. Native and Chromium checks pass.  
 Jan approved the decision baseline on 2026-12-24.  
 
 Authority and feature evidence: [CONFORMANCE](../CONFORMANCE.md). Exact  
@@ -22,16 +21,16 @@ is never evidence that a chosen behavior was historical.
 
 | Requirement | Spec section | Named coverage / subcases | Decision records | Test IDs | Status |
 |---|---|---|---|---|---|
-| R-EVIDENCE | 0.1 | Authority, honest evidence labels, all decisions and approval; no decision overrides clear manual prose. | D-AUTHORITY | DOC-AUTHORITY DOC-TRACE | Planned; unimplemented; baseline approved |
-| R-SOURCES | 0.2 | All3 sources/URLs/authors/dates/hashes; scan locators and errata; no redistribution claim. | D-AUTHORITY | DOC-AUTHORITY DOC-TRACE | Planned; unimplemented; baseline approved |
+| R-EVIDENCE | 0.1 | Authority, honest evidence labels, all decisions and approval; no decision overrides clear manual prose. | D-AUTHORITY | DOC-AUTHORITY DOC-TRACE | Reviewed the approval and evidence labels and verified all 14 original questions have decision records. |  
+| R-SOURCES | 0.2 | All3 sources/URLs/authors/dates/hashes; scan locators and errata; no redistribution claim. | D-AUTHORITY | DOC-AUTHORITY DOC-TRACE | Validated the six provenance records and three Batch 3 HTML inputs. Original Batch 1 bodies were unavailable for hash re-verification. |  
 | R-CLI | 1 | All4 commands, default/profile/flags, representations, source/input split, stdout/stderr/status. | D-CLI | CLI-EXIT CLI-PROFILE CLI-STREAMS CLI-USAGE | All four commands verified in both profiles. Run limits, streams, warnings and status codes pass. |  
 | R-API | 1 | Compile/Run, streams/context/options/structured results, core isolation, exact Go types documented later. | D-BUILTINS D-HOST-IO D-ARITY D-CANCEL D-API | API-ISOLATION API-OPTIONS API-RESULT BUILD-NATIVE CANCEL-COMPILE CANCEL-RUNTIME ENTRY-POINT EXIT-VM IO-BYTES IO-EOF IO-ERROR IO-NINE-BIT RESOLVE-BUILTIN RUN-RESET RUNTIME-ARITY RUNTIME-RESULTS WEB-CANCEL | Compile and Run, supplied streams, warnings, structured failures, statistics and fresh run state verified. |  
-| R-WEB | 1 | Serializable API, input/output text conversion, worker lifecycle/cancel/error/fresh state/build. | D-CANCEL D-WEB | BUILD-WASM CANCEL-COMPILE CANCEL-RUNTIME RUN-RESET WEB-CANCEL WEB-PARITY WEB-RUN WEB-UTF8 WEB-WORKER | Planned; unimplemented; baseline approved |
+| R-WEB | 1 | Serializable API, input/output text conversion, worker lifecycle/cancel/error/fresh state/build. | D-CANCEL D-WEB | BUILD-WASM CANCEL-COMPILE CANCEL-RUNTIME RUN-RESET WEB-CANCEL WEB-PARITY WEB-RUN WEB-UTF8 WEB-WORKER | Chromium checks pass for structured results, partial output, UTF-8 conversion, worker lifecycle and native parity. |
 | R-PROFILE | 2 | Every C01–C30 matrix cell; documented-vs-chosen vs unsupported pairs. | D-WORD D-CHAR-WIDTH D-NAMES D-J-NAMES D-OCTAL D-KEYWORDS D-ASSIGN-TOKENS D-EXT-DEFS D-VECTORS D-BREAK D-EXCLUSIONS | ARITH-SHIFT BREAK-BARE BREAK-COMPOUND BREAK-NESTED CHAR-PACK CHAR-WIDTH COPY-EOF DATA-EXTERNAL DATA-FORWARD DATA-LABEL-CELL DATA-VECTOR-J DATA-VECTOR-T EXPR-ASSIGN FRAME-VECTOR GOTO-COMPOUND GOTO-LABEL-MUTATION GOTO-RECURSION IO-EOF LCHAR-RETURN LEX-ASSIGN LEX-KEYWORDS LEX-NAME-J LEX-NAME-T LEX-OCTAL PARSE-CONSTANT-POSITIONS PARSE-DIALECT PARSE-PRECEDENCE PRINTF-MIN PRINTF-OCTAL PUTCHAR-J PUTCHAR-RETURN PUTCHAR-SUPPRESS PUTCHAR-T RESOLVE-COLLISION-WARN RESOLVE-EXTRN-T RESOLVE-FIRST-USE-J RESOLVE-SELF-T RETURN-FORMS RUNTIME-ARITY SWITCH-DISPATCH TRUTH-BOUNDARIES TRUTH-PROPAGATION TRUTH-ROOT TRUTH-SIDE-EFFECTS TRUTH-THOMPSON WORD-WIDTH | Native tests verify profile-specific syntax, binding, truth, control flow, character I/O and runtime behavior. |  
 | R-ARITH | 3.1 | Words, wrap/sign/large products, literals, division/remainder and shift boundaries. | D-WORD D-DIVISION D-SHIFT D-LITERAL | ARITH-DIV ARITH-DIV-ZERO ARITH-MIN ARITH-SHIFT LEX-RANGE WORD-COMPARE WORD-PRODUCT WORD-WIDTH WORD-WRAP | Literal limits and normalized word arithmetic pass in both profiles, including signed comparisons, large products, division and shifts. |  
 | R-ADDRESS | 3.3 | Decode, address0/caps, &* behavior, registry/code kinds/calls/gotos, callable cells and internal label cells. | D-STATIC D-LABEL-CELLS D-ADDRESS D-CODE-TOKENS D-GOTO-ACTIVATION | ADDRESS-DECODE ADDRESS-IDENTITY ADDRESS-INVALID CALL-TARGET CODE-TOKENS DATA-LABEL-CELL DATA-STATIC-ORDER DATA-STRING-EXTENT GOTO-COMPOUND GOTO-LABEL-MUTATION GOTO-RECURSION GOTO-TARGET | Checked address paths, callable cells, indirect calls and computed gotos verified in both profiles. |  
 | R-FRAME | 3.4 | In-memory args/autos/vectors, missing/extra, fixed-address stack/heap layout/collision, zero/init/lifetime. | D-VECTORS D-FRAME D-ZERO D-HEAP | DATA-VECTOR-J DATA-VECTOR-T DATA-ZERO FRAME-ARGS FRAME-COLLISION FRAME-GOTO-INIT FRAME-LAYOUT FRAME-VECTOR HEAP-COLLISION HEAP-FREE HEAP-REUSE HEAP-SIZE RUN-RESET | Frame layout and limits verified in isolation and through recursive calls, argument walks and goto past declarations. |  
-| R-CHAR | 3.2,3.5 | Packing/slot order/alignment/EOT/mutation/access, ASCII source, host bytes/errors/UTF8. | D-CHAR-WIDTH D-CHAR-LAYOUT D-CHAR-ACCESS D-PUTCHAR-T D-PUTCHAR-J D-HOST-IO D-WEB | BUILD-WASM CHAR-ACCESS CHAR-PACK CHAR-WIDTH COPY-EOF IO-BYTES IO-EOF IO-ERROR IO-NINE-BIT LCHAR-RETURN PUTCHAR-J PUTCHAR-RETURN PUTCHAR-SUPPRESS PUTCHAR-T STRING-LAYOUT STRING-MUTABLE WEB-CANCEL WEB-PARITY WEB-RUN WEB-UTF8 WEB-WORKER | Native tests verify layout, character access, mutation and host byte I/O. Browser conversion remains for Batch 8. |  
+| R-CHAR | 3.2,3.5 | Packing/slot order/alignment/EOT/mutation/access, ASCII source, host bytes/errors/UTF8. | D-CHAR-WIDTH D-CHAR-LAYOUT D-CHAR-ACCESS D-PUTCHAR-T D-PUTCHAR-J D-HOST-IO D-WEB | BUILD-WASM CHAR-ACCESS CHAR-PACK CHAR-WIDTH COPY-EOF IO-BYTES IO-EOF IO-ERROR IO-NINE-BIT LCHAR-RETURN PUTCHAR-J PUTCHAR-RETURN PUTCHAR-SUPPRESS PUTCHAR-T STRING-LAYOUT STRING-MUTABLE WEB-CANCEL WEB-PARITY WEB-RUN WEB-UTF8 WEB-WORKER | Native byte I/O passes. WEB-UTF8 verifies browser UTF-8 round trips, replacement and positioned ASCII-source failures. |  
 | R-LEX | 4 | Comments/numbers/escapes/greedy tokens/names/keywords/loader warnings/malformed positions. | D-LITERAL D-NAMES D-J-NAMES D-EXTERNAL-NAMES D-OCTAL D-KEYWORDS D-LEX-POLICY D-ASSIGN-TOKENS | EXPR-ASSIGN LEX-ASCII LEX-ASSIGN LEX-ESCAPES LEX-GREEDY LEX-KEYWORDS LEX-MALFORMED LEX-NAME-J LEX-NAME-T LEX-OCTAL LEX-POSITION LEX-RANGE PARSE-C-REJECT PARSE-DIALECT RESOLVE-COLLISION-WARN | Lexer subcases, C-syntax rejection and Johnson loader collision warnings verified. |  
 | R-DATA | 5 | External cell/vector/multi-ival sizes, address/name/string initializers, forward fixups/static labels. | D-CHAR-LAYOUT D-EXT-DEFS D-VECTORS D-CONSTANT-POSITIONS D-STATIC D-LABEL-CELLS D-FRAME D-ZERO | CHAR-PACK DATA-EXTERNAL DATA-FORWARD DATA-FUNCTION-CELL DATA-LABEL-CELL DATA-STATIC-ORDER DATA-STRING-EXTENT DATA-VECTOR-J DATA-VECTOR-T DATA-ZERO FRAME-ARGS FRAME-COLLISION FRAME-GOTO-INIT FRAME-LAYOUT FRAME-VECTOR GOTO-LABEL-MUTATION PARSE-CONSTANT-POSITIONS RUN-RESET STRING-LAYOUT STRING-MUTABLE | External, vector and label layout, forward cell addresses, string relocations and extent validation pass. |  
 | R-RESOLVE | 6 | T self exception/extrn; J first-use token rule; external namespace/unresolved symbols/entry/builtins. | D-EXTERNAL-NAMES D-SELF D-IMPLICIT D-SCOPE D-DUPLICATES D-BUILTINS | ENTRY-POINT RESOLVE-BUILTIN RESOLVE-COLLISION-WARN RESOLVE-EXCLUDED RESOLVE-EXTRN-T RESOLVE-FIRST-USE-J RESOLVE-SELF-T RESOLVE-UNDEFINED SCOPE-COLLISIONS SCOPE-FORWARD SCOPE-NESTED SCOPE-ORDER | Resolver tests pass in both profiles. Valid numeric entry and unregistered entry token both tested at runtime. |  
@@ -43,10 +42,10 @@ is never evidence that a chosen behavior was historical.
 | R-CONTROL | 8,8.2 | While/if/switch/fallthrough/case validity, computed goto/current activation, J compound breaks and return/exit. | D-CONSTANT-POSITIONS D-GOTO-ACTIVATION D-RETURN D-BREAK D-CASES | BREAK-BARE BREAK-COMPOUND BREAK-NESTED DATA-STRING-EXTENT GOTO-COMPOUND GOTO-RECURSION PARSE-CONSTANT-POSITIONS RETURN-FORMS RETURN-ZERO SWITCH-DISPATCH SWITCH-INVALID SWITCH-NESTED | Native tests verify return, runtime exit, switch dispatch, compound-body break targeting and current-activation goto. |  
 | R-RUNTIME | 9 | Every included function/arity/result, printf/octet/suppression, host errors, heap/free, explicit exclusions. | D-CHAR-ACCESS D-BUILTINS D-ZERO D-PUTCHAR-T D-PUTCHAR-J D-HOST-IO D-PRINTF D-ARITY D-HEAP D-EXCLUSIONS | CHAR-ACCESS COPY-EOF DATA-ZERO ENTRY-POINT EXIT-VM FRAME-GOTO-INIT HEAP-COLLISION HEAP-FREE HEAP-REUSE HEAP-SIZE IO-BYTES IO-EOF IO-ERROR IO-NINE-BIT LCHAR-RETURN PARSE-C-REJECT PRINTF-CONVERSIONS PRINTF-FALLBACK PRINTF-MIN PRINTF-OCTAL PUTCHAR-J PUTCHAR-RETURN PUTCHAR-SUPPRESS PUTCHAR-T RESOLVE-BUILTIN RESOLVE-EXCLUDED RUN-RESET RUNTIME-ARITY RUNTIME-RESULTS | All scoped builtins run under the selected profile. Fixtures check arity, results, byte output, failures and heap operations. |  
 | R-VM | 10 | Separate address/value compiler paths, stackVM/calls/control, portable representation/no host panic. | D-CODE-TOKENS D-VM D-API | API-ISOLATION API-OPTIONS API-RESULT BUILD-NATIVE CALL-TARGET CODE-TOKENS GOTO-TARGET VM-EXEC VM-LVALUE VM-NO-PANIC | Separate lvalue and rvalue compilation, stack dispatch, indirect calls and checked control transfers verified. |  
-| R-LIMITS | 10.1 | All defaults/caps/exact boundaries/event accounting, hidden loops, cancellation, parsing bounds/blocking IO limit. | D-HEAP D-LIMITS D-CANCEL D-DIAGNOSTICS | CANCEL-COMPILE CANCEL-RUNTIME DIAG-CODES DIAG-PARTIAL DIAG-POSITION HEAP-COLLISION HEAP-FREE HEAP-REUSE HEAP-SIZE LIMIT-DEPTH LIMIT-HIDDEN LIMIT-MEMORY LIMIT-OUTPUT LIMIT-PARSER LIMIT-WORK RUN-RESET WEB-CANCEL | Native tests exercise startup, dispatch, frames, I/O, output, formatting, heap allocation, work budgets and cancellation. |  
-| R-DIAGNOSTICS | 10.2 | Stable phases/codes/positions/host neutrality/builtin callsite/partial output/internal bugs. | D-LEX-POLICY D-DIAGNOSTICS | DIAG-CODES DIAG-PARTIAL DIAG-POSITION LEX-ASCII LEX-ESCAPES LEX-MALFORMED LEX-POSITION | Phases, stable codes, source sites and retained output verified through native execution. |  
-| R-TESTS | 11 | Both fixture suites/unit/browser tests; spec11.1/11.2/11.4, every example, ID/oracle/path/evidence trace. | D-TESTS | DOC-TRACE EXAMPLE-COVERAGE FIXTURE-RUNNER | Native fixtures check 92 inventoried entries in 96 cases. Browser tests remain for Batch 8. |  
-| R-DOCS | 12 | Final docs/build/run/API/VM/history/C comparison, exclusions/deviations/unimplemented requirements and clean checkout. | D-AUTHORITY D-EXCLUSIONS D-VM D-TESTS | DOC-AUTHORITY DOC-CLEAN-CHECKOUT DOC-TRACE EXAMPLE-COVERAGE FIXTURE-RUNNER PARSE-C-REJECT RESOLVE-EXCLUDED VM-EXEC VM-LVALUE VM-NO-PANIC | Planned; unimplemented; baseline approved |
+| R-LIMITS | 10.1 | All defaults/caps/exact boundaries/event accounting, hidden loops, cancellation, parsing bounds/blocking IO limit. | D-HEAP D-LIMITS D-CANCEL D-DIAGNOSTICS | CANCEL-COMPILE CANCEL-RUNTIME DIAG-CODES DIAG-PARTIAL DIAG-POSITION HEAP-COLLISION HEAP-FREE HEAP-REUSE HEAP-SIZE LIMIT-DEPTH LIMIT-HIDDEN LIMIT-MEMORY LIMIT-OUTPUT LIMIT-PARSER LIMIT-WORK RUN-RESET WEB-CANCEL | Native limits and cancellation pass. Chromium verifies lowered work/output budgets and worker termination during active requests. |  
+| R-DIAGNOSTICS | 10.2 | Stable phases/codes/positions/host neutrality/builtin callsite/partial output/internal bugs. | D-LEX-POLICY D-DIAGNOSTICS | DIAG-CODES DIAG-PARTIAL DIAG-POSITION LEX-ASCII LEX-ESCAPES LEX-MALFORMED LEX-POSITION | Native checks pass. Browser checks preserve warnings, source positions and partial output on core errors. |  
+| R-TESTS | 11 | Both fixture suites/unit/browser tests; spec11.1/11.2/11.4, every example, ID/oracle/path/evidence trace. | D-TESTS | DOC-TRACE EXAMPLE-COVERAGE FIXTURE-RUNNER | Native fixtures check 92 inventoried entries in 96 cases. WEB-* checks pass over local HTTP. |  
+| R-DOCS | 12 | Final docs/build/run/API/VM/history/C comparison, exclusions/deviations/unimplemented requirements and clean checkout. | D-AUTHORITY D-EXCLUSIONS D-VM D-TESTS | DOC-AUTHORITY DOC-CLEAN-CHECKOUT DOC-TRACE EXAMPLE-COVERAGE FIXTURE-RUNNER PARSE-C-REJECT RESOLVE-EXCLUDED VM-EXEC VM-LVALUE VM-NO-PANIC | README and traceability reconciled. Native, WebAssembly and local HTTP checks pass from a fresh checkout of the candidate tree. |  
 
 ## Test catalog  
 
@@ -55,14 +54,14 @@ tests select both profiles. Evidence and decision IDs apply to the indicated
 profile, and test comments distinguish historical rules from implementation  
 policy.  
 
-| Test group ID | Profiles | Subcases / independent oracle | Planned path / batch | Decision / evidence | Status |
+| Test group ID | Profiles | Subcases / independent oracle | Test path / batch | Decision / evidence | Status |  
 |---|---|---|---|---|---|
 | ADDRESS-DECODE | both | T unsigned pointers above32767; J low18 mask with nonzero upper bits; normalize before Go indexing. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-ADDRESS | Pass in both profiles, including a signed Thompson pointer and a Johnson pointer with high bits set. |  
 | ADDRESS-IDENTITY | both | *&x roundtrip valid; &*p checked decoded canonical address, J upper bits cleared. | b/memory_test.go, b/layout_test.go (batch5); b/vm_test.go (batch6); fixtures (batch7) | D-ADDRESS | Checked address expressions execute in both profiles. Johnson &* clears high bits. |  
 | ADDRESS-INVALID | both | 0/capacity/out-of-range addresses E_ADDRESS; no object bounds/lifetime checks promised. | b/memory_test.go, b/layout_test.go (batch5); b/vm_test.go (batch6); fixtures (batch7) | D-ADDRESS | Invalid addresses fail in memory tests and at positioned VM dereference sites. |  
-| API-ISOLATION | both | Compile/Run separate, supplied streams only, no os.Exit/browser dependencies in core. | b/lexer.go (inspection, batch2); b/api_test.go (execution batch6); b/vm_test.go, cmd/b/main_test.go | D-API | Compile and Run use caller streams and context. CLI alone accesses process streams. |  
-| API-OPTIONS | both | Default/positive overrides/caps/context; immutable compiled program fresh run state. | b/api_test.go (contracts batch2; execution batch6); b/vm_test.go, cmd/b/main_test.go | D-API D-LIMITS | Profile defaults, caps and overrides pass. Repeated Run calls use fresh execution state. |  
-| API-RESULT | both | Diagnostics/warnings/statistics/error and partial output; filename retained. | b/api_test.go (contracts batch2; execution batch6); b/vm_test.go, cmd/b/main_test.go | D-API D-DIAGNOSTICS | Warnings, stable diagnostics, statistics, return words and partial runtime output verified. |  
+| API-ISOLATION | both | Compile/Run separate, supplied streams only, no os.Exit/browser dependencies in core. | b/lexer.go (inspection, batch2); b/api_test.go (execution batch6); b/vm_test.go, cmd/blang/main_test.go | D-API | Compile and Run use caller streams and context. CLI alone accesses process streams. |  
+| API-OPTIONS | both | Default/positive overrides/caps/context; immutable compiled program fresh run state. | b/api_test.go (contracts batch2; execution batch6); b/vm_test.go, cmd/blang/main_test.go | D-API D-LIMITS | Profile defaults, caps and overrides pass. Repeated Run calls use fresh execution state. |  
+| API-RESULT | both | Diagnostics/warnings/statistics/error and partial output; filename retained. | b/api_test.go (contracts batch2; execution batch6); b/vm_test.go, cmd/blang/main_test.go | D-API D-DIAGNOSTICS | Warnings, stable diagnostics, statistics, return words and partial runtime output verified. Startup errors retain work charged before failure. |  
 | ARITH-DIV | both | Positive/exact documented cases; all sign combinations for policy quotient/remainder identity. | b/word_test.go (batch5) | D-DIVISION | Pass, including all quotient/remainder sign combinations. |  
 | ARITH-DIV-ZERO | both | Division and remainder by0 => runtime E_DIV_ZERO at source operator. | b/word_test.go (batch5) | D-DIVISION | Both operators return positioned E_DIV_ZERO. |  
 | ARITH-MIN | both | min/-1 wraps min, min%-1=0; no host panic. | b/word_test.go (batch5) | D-DIVISION | Both profiles wrap minimum/-1 and return zero remainder. |  
@@ -70,18 +69,18 @@ policy.
 | BREAK-BARE | johnson | J while(x) break; without qualifying outer target fails; with outer qualifying compound exits that outer body. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-BREAK | Bare break fails without a qualifying compound and exits the outer target when one exists. |  
 | BREAK-COMPOUND | johnson | J compound while/switch target, ignored ordinary compound; T identifier/label spelling acceptance. | b/parser_test.go (batch3); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-BREAK | Directly controlled compounds qualify. Ordinary nested compounds inherit the enclosing target. |  
 | BREAK-NESTED | johnson | Nearest qualifying while/switch compound; ordinary if compound ignored; finite positive/negative paths. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-BREAK | Nested while and switch exercises verify nearest qualifying targets. |  
-| BUILD-NATIVE | both | Go1.22+ stdlib module CLI build/native tests with wasm entry isolated. | go test ./...; go build ./cmd/b (batch2 onward) | D-API | Native tests and CLI build with Git metadata pass. Wasm entry isolation is due in Batch 8. |  
-| BUILD-WASM | both | Standard-Go js/wasm build matching wasm_exec.js, local HTTP demo; optional TinyGo report only. | ./build-wasm.sh; web browser verification (batch8) | D-WEB | Planned / not run |
+| BUILD-NATIVE | both | Go1.22+ stdlib module CLI build/native tests with wasm entry isolated. | go test ./...; go build ./cmd/blang (batch2 onward) | D-API | Native tests and CLI build pass with the js/wasm entry isolated by a build constraint. |  
+| BUILD-WASM | both | Standard-Go js/wasm build matching wasm_exec.js, local HTTP demo; optional TinyGo report only. | build-wasm.sh; web/tests/browser.cjs | D-WEB | Standard Go build and local HTTP tests pass. TinyGo is absent. |
 | CALL-TARGET | both | Registered function/builtin token works; data address/label/unregistered token E_CALL_TARGET. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-CODE-TOKENS | Function cells, vector callees and dereferenced cells work. Noncallable data and labels fail. |  
 | CANCEL-COMPILE | both | Precancelled context and cancellation during lex/parse/resolve/compile checked periodically. | b/layout_test.go (batch5); b/resolve_test.go (batch4); b/parser_test.go (batch3); b/lexer_test.go (batch2); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-CANCEL | Precancelled Compile and checkpoints in lexer, parser, resolver and layout verified. Code generation checks per node. |  
 | CANCEL-RUNTIME | both | Dispatch/runtime scan check intervals, partial output; native cancellable vs blocked I/O documented. | b/memory_test.go (batch5); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-CANCEL | Startup, in-progress allocator and no-progress I/O cancellation verified. Partial output survives cancellation. |  
 | CHAR-ACCESS | both | Indices0..N/N+1, mask behavior, negative index and bad computed word address; no EOT stopping. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-CHAR-ACCESS | Cross-word indexes, negative and out-of-range indexes, masks and access past EOT pass. |  
 | CHAR-PACK | both | Right-adjusted one/full-word constants; high-first order with independent expected bits. | b/lexer_test.go (batch2); b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-CHAR-WIDTH D-CHAR-LAYOUT | Right-adjusted constants and separately left-aligned strings pass. |  
 | CHAR-WIDTH | both | Two8-bit/four9-bit slots, max constant decoded length, EOT4. | b/lexer_test.go (batch2); b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-CHAR-WIDTH | 8-bit/9-bit access, constant lengths and EOT slots pass. |  
-| CLI-EXIT | both | 0 normal/exit,1 compile/runtime/I/O,2 usage; read-file failure is1. | cmd/b/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | All four command paths tested. Builtin exit returns status zero under both profiles. |  
-| CLI-PROFILE | both | All4 subcommands accept both/default/invalid selectors before filename; requested representations never execute. | cmd/b/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | All four commands accept both profiles. Default Thompson and invalid selectors tested. |  
-| CLI-STREAMS | both | Source file distinct stdin; stdout only output/representation, stderr diagnostics/warnings. | cmd/b/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | Representations and program output use stdout. Warnings and errors use stderr. Run reads stdin. |  
-| CLI-USAGE | both | Unknown flags/profiles/missing files/nonpositive limits; reject unsupported ordering/options with usage error. | cmd/b/main_test.go (tokens batch2; allcommands batch6) | D-CLI | Invalid flags, profiles, filenames and run limits return usage errors. |  
+| CLI-EXIT | both | 0 normal/exit,1 compile/runtime/I/O,2 usage; read-file failure is1. | cmd/blang/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | All four command paths tested. Builtin exit returns status zero under both profiles. |  
+| CLI-PROFILE | both | All4 subcommands accept both/default/invalid selectors before filename; requested representations never execute. | cmd/blang/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | All four commands accept both profiles. Default Thompson and invalid selectors tested. |  
+| CLI-STREAMS | both | Source file distinct stdin; stdout only output/representation, stderr diagnostics/warnings. | cmd/blang/main_test.go (tokens batch2; AST batch3; dis/run batch6) | D-CLI | Representations and program output use stdout. Warnings and errors use stderr. Run reads stdin. |  
+| CLI-USAGE | both | Unknown flags/profiles/missing files/nonpositive limits; reject unsupported ordering/options with usage error. | cmd/blang/main_test.go (tokens batch2; allcommands batch6) | D-CLI | Invalid flags, profiles, filenames and run limits return usage errors. |  
 | CODE-TOKENS | both | Exact token ranges/boundaries, registry kind/limit, stable per-program token assignment and numeric forgery rules. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-CODE-TOKENS | Exact bounds, stride, kinds, stability and exhaustion pass. VM call and goto checks cover allowed and invalid tokens. |  
 | COPY-EOF | both | abc copied exactly and EOF suppressed, byte4 stops sentinel loop; no false general all-bytes-copy guarantee. | b/runtime_test.go; testdata/{profile}/ (batch6; fixture expansion batch7) | D-PUTCHAR-T D-PUTCHAR-J | Copy loop preserves native bytes and stops at input byte 4 or EOF in both profiles. |  
 | DATA-EXTERNAL | both | Uninitialized scalar zero; scalar/name/string ivals, T multi-ivals consecutive via &name, J rejects multi-ivals. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-EXT-DEFS | Scalar, string and consecutive Thompson initializers pass. Prior parser check covers the Johnson rejection. |  
@@ -93,18 +92,18 @@ policy.
 | DATA-VECTOR-J | both | auto10 means11; ext max(n+1,ivals); ext empty brackets means at least1; initializer overflow extends. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-VECTORS | Inclusive element count, initializer expansion and at least one element for empty brackets pass. |  
 | DATA-VECTOR-T | both | auto10 means10; ext max(n,ivals); absent0; zero element, pointer cell extra and no per-object checks. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-VECTORS | Element count, initializer expansion, zero-size vectors and separate pointer cells pass. |  
 | DATA-ZERO | both | Scalar documented zero; vector tails/autos/heap and padding chosen zero; repeated runs clear state. | b/memory_test.go, b/layout_test.go (batch5; source fixtures batch7) | D-ZERO | Scalar/vector tails, frame reuse, heap reuse, string padding and fresh backing stores pass. |  
-| DIAG-CODES | both | Stable lex/parse/resolve/compile/runtime/host phase+code; usage/source/entry distinctions. | b/resolve_test.go (batch4); b/parser_test.go (batch3); b/api_test.go, b/lexer_test.go, cmd/b/main_test.go (batch2); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-DIAGNOSTICS | Compile and runtime errors verify stable codes alongside earlier phases. |  
+| DIAG-CODES | both | Stable lex/parse/resolve/compile/runtime/host phase+code; usage/source/entry distinctions. | b/resolve_test.go (batch4); b/parser_test.go (batch3); b/api_test.go, b/lexer_test.go, cmd/blang/main_test.go (batch2); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-DIAGNOSTICS | Compile and runtime errors verify stable codes alongside earlier phases. |  
 | DIAG-PARTIAL | both | Output prefix/stats/warnings survive failure; deterministic local validation/checkpoint precedence. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-DIAGNOSTICS | Writer, reader, output limit and cancellation tests verify accepted output and counts. |  
 | DIAG-POSITION | both | Filename,1-based LF/CRLF/tab columns; host neutral location; builtin failures at B callsite. | b/resolve_test.go (batch4); b/parser_test.go (batch3); b/api_test.go, b/lexer_test.go (batch2); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-DIAGNOSTICS | Compile and runtime source sites verified, including builtin call parentheses. |  
-| DOC-AUTHORITY | both | Manual/profile precedence, evidence labels and approval gate; no code before acceptance. | docs/requirements.md (document review; final README/clean checkout in batch9) | D-AUTHORITY | Planned / not run |
-| DOC-CLEAN-CHECKOUT | both | Fresh checkout native test/build and wasm build/local demo; exact commands/outcomes, README/API/limits/VM-vs-history/C differences. | docs/requirements.md (document review; final README/clean checkout in batch9) | D-VM D-API D-WEB D-TESTS | Planned / not run |
-| DOC-TRACE | both | All25 requirement IDs, every decision/test link and example disposition; no false passing claims. | docs/requirements.md (document review; final README/clean checkout in batch9) | D-AUTHORITY D-TESTS | Planned / not run |
+| DOC-AUTHORITY | both | Manual/profile precedence, evidence labels and approval gate; no code before acceptance. | docs/check_batch1.py; docs/requirements.md; batches.md (Batch 9) | D-AUTHORITY | Reviewed the approval record, source precedence, and separation of documented, inferred and chosen behavior. |  
+| DOC-CLEAN-CHECKOUT | both | Fresh checkout native test/build and wasm build/local demo; exact commands/outcomes, README/API/limits/VM-vs-history/C differences. | docs/check_batch1.py; docs/requirements.md; batches.md (Batch 9) | D-VM D-API D-WEB D-TESTS | Passed the native test/build, Windows cross-build, standard-Go wasm build and Chromium checks from a fresh checkout. See the Batch 9 report. |  
+| DOC-TRACE | both | All25 requirement IDs, every decision/test link and example disposition; no false passing claims. | docs/check_batch1.py; docs/requirements.md; batches.md (Batch 9) | D-AUTHORITY D-TESTS | Validated 25 requirements, 53 decisions, 30 profile rows, 14 verification topics, 138 test groups, and 185 original example dispositions. |  
 | ENTRY-POINT | both | Missing/noncallable main E_ENTRY; callable entry, returning main and overridden exit do not hijack startup termination. | b/resolve_test.go (batch4); b/vm_test.go (batch6) | D-BUILTINS | Missing or statically noncallable entry, registered numeric entry and unregistered entry token tested. |  
 | EVAL-ALIAS | both | x=+(x=3) uses old x read before RHS; nested calls and aliasing destinations. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-EVAL | The old destination word is captured before a right-hand assignment changes the cell. |  
 | EVAL-DESTINATION | both | v[i++] =+3 and indirect side effects evaluate destination once; prefix/postfix update once; selected ?: arm only. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-EVAL | Subscripts, increments and dereferences evaluate the destination once. Only the selected conditional arm runs. |  
 | EVAL-ORDER | both | Callee then args left-to-right, binary operands left-to-right, T bitwise order documented vs other cases policy. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-EVAL | Callee, arguments and operands execute in the approved order with visible mutations. |  
 | EXAMPLE-COVERAGE | both | Each planned example becomes tested runnable/adapted or explicit exclusion; full185-block manifest reconciled. | b/fixture_test.go; testdata/examples.md; docs/check_batch3_examples.py (Batch 3) | D-TESTS | All 92 entries have checked-in fixtures, with 96 byte-exact or structured-error checks. |  
-| EXIT-VM | both | No subsequent B statements run, host process survives and can execute a second program. | b/runtime_test.go; cmd/b/main_test.go; testdata/{profile}/EXIT-VM.b | D-ARITY | Nested exit stops B execution and returns zero. The same executable can run again with fresh state. |  
+| EXIT-VM | both | No subsequent B statements run, host process survives and can execute a second program. | b/runtime_test.go; cmd/blang/main_test.go; testdata/{profile}/EXIT-VM.b | D-ARITY | Nested exit stops B execution and returns zero. The same executable can run again with fresh state. |  
 | EXPR-ASSIGN | both | Every simple/compound assignment result/store/associativity, including relational assignments and J=^. | b/parser_test.go (batch3); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-ASSIGN-TOKENS | All operator spellings, parse shapes, result words and stores verified. |  
 | EXPR-LVALUE | both | Name/*/[]/parenthesized lvalues accepted; constants/calls/assignment/inc results rejected for assignment/address/inc. | b/parser_test.go (batch3); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-EVAL | Syntactic lvalues, actual addresses and separate value evaluation verified. |  
 | FIXTURE-RUNNER | both | Exact bytes/.input/.expected/.error.json/.options.json, explicit phase/code/compile-only and partial-output assertions. | b/fixture_test.go; testdata/{profile}/ | D-TESTS | Both profiles run through the fixture driver, including resolved errors, partial output and limit overrides. |  
@@ -142,7 +141,7 @@ policy.
 | LIMIT-MEMORY | both | Per-profile caps incl0, lower positive options, reject oversized/overflowed capacity before allocation. | b/memory_test.go (batch5); b/api_test.go (batch2); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-LIMITS | Startup capacity and active frame allocation limits verified through Run. |  
 | LIMIT-OUTPUT | both | Exact output bytes then E_OUTPUT_LIMIT before next append; preserve prefix; suppressed slots not output bytes. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-LIMITS | Exact byte cap succeeds. Next byte fails and retains the prefix. Suppressed slots use no byte allowance. |  
 | LIMIT-PARSER | both | Nesting512 default boundary and E_NESTING_LIMIT on overflow without host stack overflow. | b/parser_test.go (batch3) | D-LIMITS | 512 accepted and 513 rejected in both profiles for statement, prefix, group, assignment, conditional, left-fold and postfix nesting. |
-| LIMIT-WORK | both | Exact limit then next charged event E_STEP_LIMIT, initial allocation and repeated EOF included. | b/memory_test.go (batch5); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-LIMITS | Exact boundaries, infinite dispatch and no-progress input all verify central work accounting. |  
+| LIMIT-WORK | both | Exact limit then next charged event E_STEP_LIMIT, initial allocation and repeated EOF included. | b/api_test.go; b/memory_test.go (batch5); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-LIMITS | Verified exact work limits, hidden charges and startup failure statistics. A rejected charge leaves the previously accepted work count intact. |  
 | PARSE-C-REJECT | both | Typed declarations, for/do/continue constructions, structs, &&/\|\|, += forms, preprocessor and floats; ordinary for name allowed. | b/parser_test.go (batch3) | D-KEYWORDS D-EXCLUSIONS | Passes in both profiles. Unreserved identifiers and spaced B operator pairs remain legal. |
 | PARSE-CONSTANT-POSITIONS | both | Each position accepts numeric/char/string token; rejects minus/parenthesized/arithmetic/name except name ival; auto empty extent rejected. | b/parser_test.go (batch3) | D-CONSTANT-POSITIONS | Passes in both profiles. Layout and compiler tests cover relocation and switch validation. |  
 | PARSE-DECLARATION | both | Declaration wraps next statement, trailing declaration rejected unless followed by null; J chosen placement. | b/parser_test.go (batch3) | D-GRAMMAR | Passes in both profiles. |
@@ -166,7 +165,7 @@ policy.
 | RESOLVE-UNDEFINED | both | Missing internal label vs unresolved external stable distinct errors; all definitions collected first. | b/resolve_test.go (batch4; entry runtime check batch6) | D-DUPLICATES | Pass in both profiles, with distinct positioned diagnostics. |  
 | RETURN-FORMS | both | return; and return(expr); accepted; bare return expr; rejected for both profiles. | b/parser_test.go (batch3); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-RETURN | Both forms execute, including bare zero return. Bare return expressions fail to parse. |  
 | RETURN-ZERO | both | Bare/fallthrough/noncompound function return zero; explicit expression normalized; main return stops normally. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-RETURN | Bare return and fallthrough from compound and noncompound bodies return zero. |  
-| RUN-RESET | both | Independent core/CLI/web runs have fresh words, counters/input/output and label cells. | b/memory_test.go (batch5); b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-ZERO D-CANCEL | The same executable runs against fresh static memory and counters. Browser isolation follows in Batch 8. |  
+| RUN-RESET | both | Independent core/CLI/web runs have fresh words, counters/input/output and label cells. | b/memory_test.go; b/compiler_test.go, b/vm_test.go; testdata/{profile}/; web/tests/browser.cjs | D-ZERO D-CANCEL | The core resets the executable state. Browser tests repeat mutated static data, input and counters on a reused worker. |  
 | RUNTIME-ARITY | both | All builtin exact counts, T printf budgeted variadic; J format+0..10 accepted,11data args E_ARITY; user arity separate. | b/runtime_test.go; testdata/{profile}/ (batch7; heap foundation batch5) | D-ARITY | Each fixed builtin enforces its argument count. Johnson accepts ten printf data arguments and rejects eleven. Thompson accepts eleven. |  
 | RUNTIME-RESULTS | both | lchar full c, printf0, J rlsevec0; normalized results. | b/runtime_test.go; testdata/{profile}/ (batch7; heap foundation batch5) | D-ARITY | Fixtures verify full-word lchar, zero printf and zero rlsevec results. |  
 | SCOPE-COLLISIONS | both | Duplicate auto/extrn/params/labels/global defs and conflicting classes; narrow implicit/self extrn confirmations. | b/resolve_test.go (batch4; entry runtime check batch6) | D-DUPLICATES | Pass in both profiles, including permitted single implicit/self confirmation. |  
@@ -186,11 +185,11 @@ policy.
 | VM-EXEC | both | Factorial, recursive printn, argument walking, expression callees/vector functions and demos end-to-end. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-VM | Factorial, recursive printn, argument walking, vector and pointer calls execute in both profiles. |  
 | VM-LVALUE | both | Compiler distinct address/value paths; assignments yield values, code/data cell distinction preserved. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-VM | Loads, stores, updates and address-of exercise distinct paths and checked addresses. |  
 | VM-NO-PANIC | both | Invalid targets/addresses/depth/allocation return stable diagnostics, never host panic; internal defect not hidden. | b/compiler_test.go, b/vm_test.go; testdata/{profile}/ (batch6/7) | D-VM | Invalid targets and addresses and resource exhaustion return structured diagnostics. |  
-| WEB-CANCEL | both | Terminate/recreate worker, later run succeeds; cancel during compile or runtime. | web/tests/ (batch8, browser record/test) | D-CANCEL D-WEB | Planned / not run |
-| WEB-PARITY | both | Shared ASCII fixtures agree CLI/core/browser; profile changes and repeated runs. | web/tests/ (batch8, browser record/test) | D-WEB | Planned / not run |
-| WEB-RUN | both | Structured bRun result, source/input/profile/options and fresh-state examples. | web/tests/ (batch8, browser record/test) | D-WEB | Planned / not run |
-| WEB-UTF8 | both | Encode input UTF8/decode output replacement, ASCII source errors, byte oracles in core vs text display. | web/tests/ (batch8, browser record/test) | D-WEB | Planned / not run |
-| WEB-WORKER | both | Worker-only compile/run, one active run, stale-result clearing, startup failure and responsive infinite loop. | web/tests/ (batch8, browser record/test) | D-WEB | Planned / not run |
+| WEB-CANCEL | both | Terminate/recreate worker, later run succeeds; cancel during compile or runtime. | web/tests/browser.cjs | D-CANCEL D-WEB | Cancels an infinite run and a large-source request after dispatch. The browser test does not observe the exact compile checkpoint. Fresh workers run successfully after cancellation. |
+| WEB-PARITY | both | Shared ASCII fixtures agree CLI/core/browser; profile changes and repeated runs. | web/tests/browser.cjs | D-WEB | Chromium checks pass. |
+| WEB-RUN | both | Structured bRun result, source/input/profile/options and fresh-state examples. | web/tests/browser.cjs | D-WEB | Chromium checks pass. |
+| WEB-UTF8 | both | Encode input UTF8/decode output replacement, ASCII source errors, byte oracles in core vs text display. | web/tests/browser.cjs | D-WEB | Chromium checks pass. |
+| WEB-WORKER | both | Worker-only compile/run, one active run, stale-result clearing, startup failure and responsive infinite loop. | web/tests/browser.cjs | D-WEB | Chromium checks pass. |
 | WORD-COMPARE | both | Signed min/max, equality and relational0/1; left-associative comparison/equality chains. | b/word_test.go (batch5) | D-WORD | Signed comparisons and normalized 0/1 results pass. Chains are checked by parser tests. |  
 | WORD-PRODUCT | both | J products exceeding int64 mathematically; compare low36 bits using an independent big-integer oracle. | b/word_test.go (batch5) | D-WORD | Johnson low 36 bits match an arbitrary-precision oracle for products wider than int64. |  
 | WORD-WIDTH | both | T16 and J36 independent mask/sign oracles; word-address increments. | b/word_test.go (batch5) | D-WORD | 16-bit and 36-bit sign extension and word address increments pass. |  
@@ -224,40 +223,54 @@ runtime requirements. Negative fixtures check the phase and diagnostic code.
 Wildcard rows abbreviate the individually enumerated catalog IDs, not  
 unspecified future test scope.  
 
-## Open questions, gaps and exclusions  
+## Final review, gaps and exclusions  
 
-- **Approval resolved:** Jan explicitly approved all decisions on 2026-12-24.  
-  No remaining marker is being silently deferred to a code batch. The  
-  uncertainty of historic behavior is explicitly covered by D-SELF,  
-  D-PUTCHAR-T, D-J-NAMES, D-OCTAL, D-TRUTH-SCOPE/D-TRUTH-SHORT and D-BREAK.  
-- **Source limitation:** J/K PDFs are renditions, not original independent  
-  page scans. Their suspected transcription/semantic example errors are  
-  proposed adaptations. Thompson’s inspected original pages support only the  
-  claims specifically identified in provenance.  
-- **Implementation coverage.** Batches 2–7 cover the native compiler, VM and  
-  scoped runtime. The WebAssembly demo and final review follow in Batches 8  
-  and 9.  
-- **Work totals:** Exact work per source program depends on the emitted  
-  instructions. The VM charges dispatch, character-slot scans and byte  
-  attempts through the same counter used for allocation.  
-- **Out of scope:** all libraries/host facilities listed in COMPATIBILITY’s  
-  exclusions, native code-address compatibility, complete historical runtime,  
-  historical compiler glitches, C syntax/features and Fortran/GMAP interop.  
-  They require explicit exclusions or negative binding/syntax cases, not  
-  runtime emulation.  
-- **TinyGo:** optional attempt/report only; standard-Go wasm remains  
-  mandatory.  
-- **Final acceptance still required:** passing tests plus  
-  README/native/wasm/browser reproducibility and honest gaps, not a blanket  
-  claim of historical conformance.  
+- **Implementation and scope.** The listed CLI, Go API, both language  
+  profiles, selected builtins and WebAssembly worker are implemented. The  
+  historical OS, file-unit, string helper, argument, BCD and foreign-call  
+  facilities are explicitly excluded. Native code formats, the original  
+  assembler/loader and hardware behavior are also outside scope. The  
+  [runtime exclusion list](../COMPATIBILITY.md#excluded-historical-runtime-facilities)  
+  names each facility, and the decision register records the deviations that  
+  apply within the implemented scope.  
+- **Historical questions.** The  
+  [ledger](../COMPATIBILITY.md#original-verification-marker-ledger) resolves  
+  all 14 original verification questions for implementation. Thompson  
+  character width and packed output include inference, and several  
+  source-silent rules use approved policies. These include Thompson's  
+  self-binding and output results, Johnson's name and octal checks,  
+  contextual truth propagation and short circuiting, and the choice for the  
+  conflicting Johnson break example. Johnson and Kernighan source errors  
+  still lack independent original scans. The Batch 1 provenance manifest  
+  was checked for structure. Its six original bodies were unavailable for  
+  hash re-verification. The recorded Batch 3 HTML copies did match.  
+- **Examples.** The [inventory](../testdata/examples.md) accounts for 185  
+  displayed blocks. It lists 90 tested original entries, 77 non-program  
+  blocks and 18 out-of-scope examples. Two additional adapted entries  
+  exercise parts of excluded Johnson examples. The 92 runnable or adapted  
+  entries produce 96 native cases with byte-exact or diagnostic oracles.  
+  The original host-dependent and non-program blocks have no execution  
+  oracle. Inline illustrations map to language-rule tests.  
+- **Cancellation.** Native tests check core cancellation checkpoints and  
+  output retained on failure. Native cancellation relies on caller-provided  
+  I/O returning control. Browser checks cover terminating a running loop  
+  and a large-source request after dispatch. The browser test has no  
+  observation of the exact Go compilation checkpoint. A cancelled worker  
+  has no result to return. A core failure that reaches the caller retains  
+  partial output and execution statistics.  
+- **Verification environment.** The final native runs used Linux amd64 and  
+  Go 1.27.0 and 1.23.4. The declared minimum Go 1.22 toolchain was unavailable.  
+  The Windows amd64 CLI was cross-built. Windows execution and browsers  
+  other than Chromium were outside the observed checks. TinyGo was absent.  
+  The standard-Go WebAssembly build and matching support script passed.  
 
 ## Validation record  
 
 ### Batch 2 interface  
 
 - The Go module is `blang` (Go 1.22 or later, standard library). The native  
-  entry point is `cmd/b`. The `wasm` and `web` directories reserve the batch 8  
-  entry points.  
+  entry point is now `cmd/blang`. The `wasm` and `web` entry points were  
+  implemented in Batch 8.  
 - `b.Lex(ctx, b.Source{Filename, Text}, profile)` accepts source in memory and  
   returns tokens ending at `TokenEOF` or a `*b.Diagnostic`. `b.ParseProfile`  
   accepts the two exact names. `b.DefaultProfile` selects Thompson for the  
@@ -279,7 +292,7 @@ unspecified future test scope.
   selects its default, a nil context uses `context.Background`, and explicit  
   positive memory limits must fit the profile. The runtime budgets will apply  
   when Run is available.  
-- `b tokens [--profile=thompson|johnson] file.b` prints one tab-delimited row  
+- `blang tokens [--profile=thompson|johnson] file.b` prints one tab-delimited row  
   per token including EOF. Each row gives line:column, kind, and Go-quoted  
   source spelling, with a decimal word or a quoted decoded byte string after  
   the spelling for literal tokens.  
@@ -298,7 +311,7 @@ lists the executed native and CLI checks.
   and expression retains its source token, and statements retain their  
   starting positions. An expression name records whether the next token is `(`  
   for Johnson's later resolution pass. Nil context uses `context.Background`.  
-- `b ast [--profile=thompson|johnson] file.b` prints indented JSON with  
+- `blang ast [--profile=thompson|johnson] file.b` prints indented JSON with  
   definition, statement and expression kinds, source tokens, positions and  
   children. A missing token `word` or `characters` field has its usual zero or  
   empty-string value. Parse errors go to stderr with exit status 1 and no AST  
@@ -388,11 +401,18 @@ groups and their input, adaptation and oracle are listed in the
 | R-ADDRESS, R-CONTROL | T09-recursive, T10, T12-control, J08, J10, ADDRESS-null, LIMIT-address-space, EX-J-020; ADDRESS-DECODE, FRAME-ARGS, SWITCH-NESTED, GOTO-TARGET | Historical call and control forms; chosen code targets and break policy |  
 | R-CHAR, R-RUNTIME | T07, T12-copy, J05, J11*, J13, CHAR-*, PRINTF-*, ARITY-*, HEAP-*, EXIT-VM; IO-* | Historical slots, conversions and heap extent; chosen host encoding, fallback and allocator policies |  
 | R-LIMITS, R-DIAGNOSTICS | LIMIT-*, PRINTF-scan, PRINTF-limit-output, PRINTF-missing, HEAP-work; LIMIT-*, CANCEL-*, DIAG-* | Chosen limit accounting and callsite diagnostics |  
-| R-TESTS | EX-T-*, EX-J-*, EX-K-*; FIXTURE-RUNNER | Native fixtures check 92 inventoried entries in 96 cases. Browser tests remain for Batch 8. |  
+| R-TESTS | EX-T-*, EX-J-*, EX-K-*; FIXTURE-RUNNER | Native fixtures check 92 inventoried entries in 96 cases. WEB-* checks pass over local HTTP. |  
 
 Source fixtures cover the native 11.1 and 11.2 acceptance cases. Boundary  
 coverage in 11.4 also uses Go tests for direct inspection of VM layouts,  
 deterministic cancellation, reader/writer failures and CLI status codes.  
-Browser UTF-8 conversion, the wasm build, worker lifecycle and CLI/browser  
-parity remain for Batch 8. Final documentation and clean-checkout review  
-remain for Batch 9.  
+Wasm builds with standard Go and its matching support script. Over local HTTP,  
+the browser and CLI agree on four shared ASCII cases, and both profiles pass  
+the UTF-8 input/output and ASCII-source checks. The browser tests also cover  
+worker startup failure, recovery, responsiveness and Cancel. Browser Cancel  
+terminates the worker immediately. A result returned by the core on failure  
+retains partial output, while a terminated worker returns no result. See the  
+[Batch 8 report](../batches.md#batch-8--webassembly-and-demo-page) for the  
+commands and outcomes. The  
+[Batch 9 report](../batches.md#batch-9-report) records the final checkout,  
+source example and browser checks.  

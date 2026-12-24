@@ -49,6 +49,8 @@ type freeBlock struct {
 	next       *freeBlock
 }
 
+// On a budget failure during initialization, the returned memory retains the
+// work already charged. Its word store is only usable on success.
 func newMemory(layout *staticLayout, options Options) (*memory, error) {
 	options, err := ResolveOptions(layout.profile, options)
 	if err != nil {
@@ -67,10 +69,10 @@ func newMemory(layout *staticLayout, options Options) (*memory, error) {
 		heapEnabled: layout.profile == Johnson,
 	}
 	if err := m.work.charge(options.MaxMemory, Position{}); err != nil {
-		return nil, err
+		return m, err
 	}
 	if err := m.work.charge(staticEnd-1, Position{}); err != nil {
-		return nil, err
+		return m, err
 	}
 	m.words = make([]int64, options.MaxMemory)
 	copy(m.words[1:], layout.image)

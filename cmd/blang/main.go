@@ -13,7 +13,7 @@ import (
 	"blang/b"
 )
 
-const usage = "usage: b {tokens|ast|dis|run} [--profile=thompson|johnson] [run options] file.b\n" +
+const usage = "usage: blang {tokens|ast|dis|run} [--profile=thompson|johnson] [run options] file.b\n" +
 	"run options: --max-steps=N --max-memory=N --max-depth=N --max-output=N"
 
 func main() {

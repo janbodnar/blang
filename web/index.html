@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B Playground</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="playground.js"></script>
+</head>
+<body>
+    <main>
+        <header class="masthead">
+            <h1>B Playground</h1>
+            <p>Edit and run Thompson or Johnson B programs in your browser.</p>
+        </header>
+
+        <form id="run-form">
+            <div class="toolbar">
+                <label for="profile">Profile
+                    <select id="profile">
+                        <option value="thompson">Thompson · 16-bit</option>
+                        <option value="johnson">Johnson · 36-bit</option>
+                    </select>
+                </label>
+                <label for="example">Example
+                    <select id="example">
+                        <option value="hello">Hello world</option>
+                        <option value="printn">Recursive printn</option>
+                        <option value="copy">Copy input</option>
+                        <option value="" hidden>Custom</option>
+                    </select>
+                </label>
+                <div class="actions">
+                    <button id="cancel" type="button" disabled>Cancel</button>
+                    <button id="run" type="submit">Run</button>
+                </div>
+            </div>
+
+            <div class="workspace">
+                <div class="panel source-panel">
+                    <label class="panel-label" for="source">Source code</label>
+                    <textarea id="source" rows="16" spellcheck="false"
+                              autocapitalize="off" autocomplete="off"></textarea>
+                </div>
+                <div class="streams">
+                    <div class="panel">
+                        <label class="panel-label" for="input">Standard input</label>
+                        <textarea id="input" rows="4" spellcheck="false"
+                                  autocapitalize="off" autocomplete="off"></textarea>
+                    </div>
+                    <section class="panel output-panel" aria-labelledby="output-label">
+                        <h2 class="panel-label" id="output-label">Output</h2>
+                        <pre id="output" tabindex="0" aria-labelledby="output-label"></pre>
+                    </section>
+                </div>
+            </div>
+
+            <details class="limits">
+                <summary>Execution limits</summary>
+                <p>Leave a field empty to use the default. Enter a lower limit to override it.</p>
+                <div class="limit-fields">
+                    <label>Work units <input name="maxSteps" type="number" min="1" step="1"></label>
+                    <label>Memory (words) <input name="maxMemory" type="number" min="1" step="1"></label>
+                    <label>Call depth <input name="maxDepth" type="number" min="1" step="1"></label>
+                    <label>Output (bytes) <input name="maxOutput" type="number" min="1" step="1"></label>
+                </div>
+            </details>
+        </form>
+
+        <section class="panel report" aria-labelledby="report-label">
+            <h2 class="panel-label" id="report-label">Run report</h2>
+            <div class="report-body" role="status" aria-atomic="true">
+                <p id="status">Ready</p>
+                <pre id="diagnostics" hidden></pre>
+                <p id="statistics" hidden></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
